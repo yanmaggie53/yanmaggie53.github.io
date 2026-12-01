@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility at the Knapp Makerspace · Maggie Yan</title>
+  <meta name="description" content="A multi-year human-centered design project on the accessibility of the Knapp Makerspace at Wellesley College: a code audit, two community surveys, a site visit with ADR, three changes in the space, a set of signs, and a visual novel-style training guide for student workers.">
+
+  <script src="../assets/js/sky-time.js"></script>
+
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,501,700&amp;display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sky sky--short" data-sky aria-hidden="true"><div class="sky__gradient"></div></div>
+
+  <div class="layout">
+    <nav class="topnav" aria-label="Main">
+      <a href="../">research</a>
+      <a href="../after-hours.html">studio</a>
+      <a href="../about.html">about + CV</a>
+    </nav>
+
+    <aside class="sidebar">
+      <a class="back-link" href="../#work">&larr; all work</a>
+      <div>
+        <span class="label">Case study</span>
+        <p class="cs-side-title">Accessibility at the Knapp Makerspace</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#question">Research question</a></li>
+          <li><a href="#context">Context</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+      <div data-daybar></div>
+      <p class="home-clock" data-home-clock></p>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="cs-header" id="overview">
+        <div class="cs-kicker">
+          <span class="label">Spring 2025–present</span>
+          <span class="label">Knapp Makerspace, Wellesley College</span>
+          <span class="label">Accessible design</span>
+        </div>
+        <h1 class="cs-title">Accessibility at the <em>Knapp Makerspace</em></h1>
+        <p class="cs-summary">I’ve worked at the Knapp Makerspace and Interactive Media Lab at Wellesley since fall 2023, training students on the sewing and embroidery machines and the 3D printers. In spring 2025 I started a research project on how accessible the space actually is, and on what it would take to go past what the building code asks for. Part of what started it was a training session with a student whose access needs I wasn’t prepared for, and I’ll keep that part vague here for their privacy. Since then the project has gone from reading and surveys to three changes in the space, a set of twelve signs, and the framework for a visual novel-style training guide for student workers.</p>
+      </header>
+
+      <div class="media cs-hero">
+        <img src="../assets/img/projects/knapp-signs-hero.jpg" alt="Four of the AskKnapp signs, each styled like a social media post from the makerspace’s account: Need more or less light? Adjust this. Noise sensitive? Please take these. Ask us to grab anything! If you need accommodation, let us know, we’re happy to accommodate." loading="eager">
+      </div>
+
+      <dl class="glance">
+        <div><dt class="label">My role</dt><dd>Research intern for accessibility and human-centered design, alongside my job as a fabrication consultant. I started the project, ran the surveys and the site visit, co-organized the workshop, put the three changes and the signs in place, and wrote and prototyped the training guide.</dd></div>
+        <div><dt class="label">Timeline</dt><dd>April 2025 to present</dd></div>
+        <div><dt class="label">Where</dt><dd>Knapp Makerspace &amp; Interactive Media Lab, Clapp Library, Wellesley College</dd></div>
+        <div><dt class="label">With</dt><dd>Knapp staff, Wellesley’s Office of Accessibility and Disability Resources (ADR), and Students for an Accessible Wellesley (SAW)</dd></div>
+        <div class="wide"><dt class="label">Methods</dt><dd>Literature review, a code audit against the Massachusetts Accessibility Code (521 CMR) and the federal ADA Standards, two rounds of a community survey, meetings and a site visit with ADR staff, a co-organized workshop, three pilot interventions with a follow-up survey, and information architecture prototyping in Figma</dd></div>
+        <div><dt class="label">Tools</dt><dd>Google Forms, Miro, Figma</dd></div>
+        <div class="wide"><dt class="label">Participants</dt><dd>Twenty-three survey respondents across two rounds, nine of whom identified as having a disability, plus ADR staff and the students who came to the SAW workshop</dd></div>
+      </dl>
+
+      <section class="cs-section" id="question">
+        <span class="label">01 · Research question</span>
+        <h2>What were we trying to find out?</h2>
+        <blockquote class="question">
+          What would it take to make Knapp accessible beyond what the code requires, and how do we prepare student workers to notice access needs that nobody has named out loud?
+          <cite>The second half of the question came later, once the physical changes were underway.</cite>
+        </blockquote>
+      </section>
+
+      <section class="cs-section" id="context">
+        <span class="label">02 · Context</span>
+        <h2>Why this mattered</h2>
+        <div class="prose">
+          <p>Knapp is the makerspace in Wellesley’s Clapp Library, with sewing and embroidery machines, Prusa 3D printers, Cameo cutters, a VR headset, and a wall of craft supplies, and it’s run day to day by student workers like me. We get trained on the machines, but nobody trains us on what to do when the way we were taught to teach a machine doesn’t fit the person in front of us.</p>
+          <p>The research I read early on, especially the University of Washington DO-IT program’s guidelines for accessible makerspaces and Meryl Alper’s work on mixed-ability makerspaces, made the point that people with disabilities are largely underrepresented in maker culture, and that the reasons are social as much as physical. It also warned that fixes can compete with each other, since furniture on wheels lets some people rearrange the room and undoes the mental map of it that others rely on. I think that’s why I didn’t want this to be a checklist project, even though it started as one.</p>
+        </div>
+      </section>
+
+      <section class="cs-section" id="methods">
+        <span class="label">03 · Methods</span>
+        <h2>How I approached it, and why</h2>
+        <div class="prose">
+          <p>I treated this as human-centered design research in a place I already work, which meant going back and forth between reading, asking the community, and changing the space in small ways I could then ask about. I did most of it on my own with advising from Knapp staff and ADR, so I kept each round small enough to finish in a semester.</p>
+        </div>
+        <table class="methods" style="margin-top:24px">
+          <thead><tr><th scope="col">Method</th><th scope="col">Why this method</th><th scope="col">What it gave me</th></tr></thead>
+          <tbody>
+            <tr><td>Literature review and case studies</td><td>I wanted to know what other makerspaces had tried before I asked our community the same questions.</td><td>A list of things to check in the space, and the idea that some accommodations compete with each other.</td></tr>
+            <tr><td>Code audit (521 CMR and the ADA Standards)</td><td>I wanted to know what was actually required, especially for table and shelf heights and how heavy a door can be.</td><td>The numbers, and the conclusion that the code is a floor rather than a target.</td></tr>
+            <tr><td>Community survey, two rounds</td><td>People needed a way to tell us about barriers without naming themselves in person.</td><td>Twenty-three responses, mostly about lighting, noise, and instructions, and a few about who was answering.</td></tr>
+            <tr><td>Meetings and a site visit with ADR staff</td><td>They work with the students I was trying to design for, and could walk the space with a different eye than mine.</td><td>Guidance on language, on making accommodations the default, and station-by-station notes from the tour.</td></tr>
+            <tr><td>Workshop with SAW</td><td>I wanted to learn from students who experience access barriers rather than from people speaking on their behalf.</td><td>Observations that shaped how the training guide is framed.</td></tr>
+            <tr><td>Pilot interventions and a follow-up survey</td><td>Small, cheap changes I could put in place within a semester and then ask the community about.</td><td>Three changes in the space, twelve signs, and a feedback survey.</td></tr>
+            <tr><td>Information architecture prototyping in Figma</td><td>The guide needed a structure before it needed artwork or code.</td><td>A six-section framework with an interaction for each section.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cs-section" id="process">
+        <span class="label">04 · Process</span>
+        <h2>What I actually did</h2>
+        <ol class="process">
+          <li>
+            <h3>Reading, and figuring out what to ask</h3>
+            <span class="when">Spring 2025</span>
+            <p>I started with the DO-IT guidelines, Alper’s paper, and a few case studies, and turned them into a list of things to check in our space, from aisle widths and pegboard heights to whether the 3D printing software works with a screen reader. In March I met with ADR staff and an advisor, and their advice was less about equipment than about habits, like asking what accommodations someone wants when they book a training instead of waiting for them to bring it up, and never making a student feel like they’re requesting a burden. I drafted a survey over spring break and sent it out in April, and fifteen people answered.</p>
+          </li>
+          <li>
+            <h3>Auditing the space against the code</h3>
+            <span class="when">Fall 2025</span>
+            <p>Knapp moved into a new space between the two survey rounds, so I went through the Massachusetts Accessibility Code (521 CMR) and the federal ADA Standards with the new layout in mind. The questions I actually had, like how high things stacked on a table can be, mostly weren’t answered there, and the numbers the code does give are minimums for getting by rather than for working comfortably. Accessible tables sit between twenty-eight and thirty-four inches, knee space is twenty-seven inches high, aisles are thirty-six inches wide, and controls sit between fifteen and forty-eight inches off the floor. I concluded that meeting the code wasn’t going to make the space feel accessible to anyone, and that we should treat it as a floor. I also sent the survey out again in October and got eight more responses.</p>
+          </li>
+          <li>
+            <h3>Walking the space with ADR</h3>
+            <span class="when">November 2025</span>
+            <p>In November I led a site visit with two staff members from ADR, and we went through Knapp station by station, talking about shelf and table heights, where the emergency kit sits, the two sinks, the overhead lighting and the light at the sewing area, and the Fab Lab layout. In the meantime I’d been collecting the earlier meeting notes and possible interventions on a Miro board, so by the end of the visit I had a short list of changes that were cheap, quick, and easy to evaluate. I also wrote a blurb about the project that ADR forwarded to the leaders of SAW, and one of them wrote back about doing an event together.</p>
+          </li>
+          <li>
+            <h3>Learning from SAW</h3>
+            <span class="when">February 2026</span>
+            <p>We opened the spring with a Valentine’s Day card-making workshop that I co-organized with Students for an Accessible Wellesley on February 10th. It was a community event first, but it was also the first time I was learning from students who experience access barriers rather than from people speaking on their behalf, and what I noticed there shaped how the training guide is framed.</p>
+          </li>
+          <li>
+            <h3>Three changes in the space</h3>
+            <span class="when">March–May 2026</span>
+            <p>I put three changes in place. The first is an adjustable task lamp near the sewing and embroidery stations, with brightness and warmth settings and an attachable magnifier, because lighting was the thing the survey complained about most. The second is a sensory support station on the table at the main entrance, stocked with earplugs and masks, so that nobody has to ask. The third is a set of twelve signs around the space, written in the voice of the makerspace rather than as warnings, which say things like “Need more or less light? Adjust this.” and “Can’t reach something? We’re happy to grab it for you.” In May I sent a short feedback survey to the Knapp mailing list asking whether people had noticed each change and found it useful, with an open question about the tone of the signs and an optional demographic section, so I could tell whether the changes were reaching the students who actually experience barriers.</p>
+          </li>
+          <li>
+            <h3>Designing the training guide</h3>
+            <span class="when">April–May 2026</span>
+            <p>My first draft of the guide was a visual novel in the usual sense, with six scenarios at specific stations and three choices each, and you could always tell which answer was the right one. I think that would have taught people to pick the nice option rather than to notice anything, so I replaced it with six sections built around observations and tensions instead, which are assumptions and visibility, reading the room, proactive design versus singling people out, conflicts between access needs, language and framing, and your own patterns. Each section got an interaction that fit its content, and I wrote every card out and prototyped the whole thing at the information architecture level in Figma.</p>
+          </li>
+        </ol>
+        <figure class="figure" style="margin-top:28px">
+          <div class="media" style="aspect-ratio:2400/1084">
+            <img src="../assets/img/projects/knapp-signs-all.jpg" alt="All twelve AskKnapp signs in a grid, each a white card styled like a social media post with a goose avatar, the handle AskKnapp, a row of station icons, and one line of text such as Everybody works best in different ways, let us know what you need." loading="lazy">
+          </div>
+          <figcaption>The twelve AskKnapp signs, designed in Figma and put up around the space in spring 2026. Each one is styled like a post from the makerspace’s own account, with a row of icons for the stations and needs it applies to, so they read as an invitation rather than a warning.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="findings">
+        <span class="label">05 · Findings</span>
+        <h2>What I learned</h2>
+        <ul class="findings">
+          <li><h3>The code sets a floor, not a target</h3><p>Neither 521 CMR nor the ADA Standards answered the questions I actually had about the space, and the numbers they do give describe the least a wheelchair user can get by with. We decided that exceeding them was the point.</p></li>
+          <li><h3>Lighting and noise came up most, and they don’t have one answer</h3><p>Fifteen of the twenty-three respondents described the lighting as harsh or inconsistent, and eleven found the noise moderate or worse. One person wanted softer overhead light with bright lamps at each station, which is exactly the conflict the guide now has a card about.</p></li>
+          <li><h3>Instructions were the most requested change</h3><p>Fourteen of the twenty-three asked for clearer visual or step-by-step instructions, and the free text was specific, like not being able to find the SD card slot on the 3D printers or seeing no instructions at the sewing machine at all. Nine asked for more one-on-one support.</p></li>
+          <li><h3>People who needed help often didn’t ask, even though they rated the staff highly</h3><p>Almost everyone rated staff helpfulness a four or five out of five, and two respondents still said they’d needed help and not asked for it. ADR’s advice was the same thing from the other side, which is that accommodations should be the default rather than something a student has to request.</p></li>
+          <li><h3>Something that didn’t work: the survey mostly reached people it wasn’t about</h3><p>Twelve of the twenty-three respondents said they didn’t have a disability, and a few pointed this out themselves, with one writing that the space is “accessible in my experience/to me” and another worrying that they had skewed the results. The next round needs a “this doesn’t affect me” option, which one respondent suggested, and a way to reach students through ADR rather than the general mailing list.</p></li>
+        </ul>
+      </section>
+
+      <section class="cs-section" id="outcome">
+        <span class="label">06 · Outcome</span>
+        <h2>What came out of it</h2>
+        <div class="prose">
+          <p>As of spring 2026 the lamp, the sensory support station, and the signs are in the space, and the feedback survey went out to the Knapp community in May. <span class="todo">What the feedback survey said about each of the three changes.</span></p>
+          <p>The training guide exists as a six-section framework with every card written, prototyped in Figma. The next step is to build it as a web page so it works as a standalone experience in a browser, since the card flips and split reveals need more than Figma can give, and the natural place to pilot it is the student worker retreat at the start of the academic year, as a structured activity rather than a document people are handed.</p>
+        </div>
+        <table class="methods" style="margin-top:28px">
+          <thead><tr><th scope="col">Section</th><th scope="col">Interaction</th><th scope="col">What it asks a student worker to notice</th></tr></thead>
+          <tbody>
+            <tr><td>Assumptions and visibility</td><td>Card flip</td><td>The front is what you might assume, the back is what’s worth considering. Someone taking a long time may be using a method that works for their body, and someone who used a machine fine last week might need support today.</td></tr>
+            <tr><td>Reading the room</td><td>Card flip</td><td>A behavioral cue on the front and what it might mean on the back. Someone at the edge of a workshop may not be able to see or hear, and nodding doesn’t always mean understanding.</td></tr>
+            <tr><td>Proactive design vs. singling out</td><td>Split reveal</td><td>What the space does on the left, what a patron experiences on the right. A QR code to digital instructions helps everyone, and a single adjustable lamp makes someone visibly choose the “accessibility station.”</td></tr>
+            <tr><td>Conflict between access needs</td><td>Split reveal, with approaches below</td><td>One situation on each side. Fixed overhead lighting is too dim for one person and painful for another, so the answer is a lamp at every station rather than one setting for the room.</td></tr>
+            <tr><td>Language and framing</td><td>Tap to expand</td><td>A less effective phrasing, a more effective one, and why. “Let me know if you need anything” makes the student define a need first, and “I’m around if anything comes up” doesn’t.</td></tr>
+            <tr><td>Your own patterns</td><td>Pause screens</td><td>Whether you check in with some students more than others, and whether impatience shows even when you don’t say anything. It ends by asking what you’ll do differently on your next shift, and the answer isn’t saved.</td></tr>
+          </tbody>
+        </table>
+        <figure class="figure figure--pair" style="margin-top:28px">
+          <div class="media"><img src="../assets/img/projects/knapp-guide-card-conflict.jpg" alt="A purple card from the guide: Situation: the overhead lighting in the space is fixed more or less. Left: a patron with low vision needs bright, even light to see their work clearly. Right: a patron with light sensitivity finds the same brightness overwhelming or painful. Approaches: individual adjustable lamps at each station, warm toned default bulbs, offer to move a student to a different station." loading="lazy"></div>
+          <div class="media"><img src="../assets/img/projects/knapp-guide-card-language.jpg" alt="A blue card from the guide: Principle: how you show availability shapes whether someone feels comfortable taking you up on it. Less effective: Let me know if you need anything. More effective: I’m around if anything comes up. Why it matters: the first one puts the labor of defining a need on the patron, the second signals presence without requiring them to name a problem first." loading="lazy"></div>
+          <figcaption>Two cards from the guide. Left, from the section on conflicts between access needs, where the overhead lighting is too dim for one student and painful for another, and the approaches are a lamp at every station, warm-toned bulbs by default, and offering to move someone. Right, from language and framing, where “Let me know if you need anything” makes the student define a need first and “I’m around if anything comes up” doesn’t.</figcaption>
+        </figure>
+        <figure class="figure" style="margin-top:28px">
+          <div class="media" style="aspect-ratio:1800/1837">
+            <img src="../assets/img/projects/knapp-guide-map.jpg" alt="The whole visual novel guide laid out in Figma: a cover and table of contents on the left, then one row of cards per section in green, purple, and blue, a column of grey pause screens for the section on your own patterns, and a closing reflection at the bottom." loading="lazy">
+          </div>
+          <figcaption>The whole guide as it stands in Figma, at the information architecture level. A cover and table of contents on the left, then one row per section with its cards written out, and a closing reflection at the bottom.</figcaption>
+        </figure>
+      </section>
+
+      <section class="cs-section" id="reflection">
+        <span class="label">07 · Reflection</span>
+        <h2>What worked, what didn’t, what’s next</h2>
+        <div class="reflect">
+          <div><h3>What worked</h3><p>Walking the space with ADR instead of sending them a list. Most of the quick wins came out of standing at a station and being asked a question I wouldn’t have thought to write down, and the same was true of the SAW workshop, where I learned more from making cards next to people than I had from a semester of reading.</p></div>
+          <div><h3>Limitations</h3><p>Twenty-three survey responses across two rounds, mostly from people who already use the space and mostly from people without disabilities. I’m also a student worker evaluating my own workplace, so I likely tune out things like the printer noise in exactly the way the guide warns about. The guide hasn’t been tested with anyone yet.</p></div>
+          <div><h3>What I’d study next</h3><p>That left me asking whether a training tool can actually change what a student worker notices on a shift, and how you’d measure that without turning the makerspace into a study. I’d want to pilot the guide with the student workers and then sit in on a few trainings before and after, and I’m interested in the same question for any space where the people being accommodated are the ones least likely to say so.</p></div>
+        </div>
+      </section>
+
+      <a class="next-project" href="zzalign.html">
+        <span class="label">Next project</span>
+        <b>3D Printed Mouthguard to Treat Obstructive Sleep Apnea &rarr;</b>
+      </a>
+
+      <footer class="site-footer" style="padding-top:40px">
+        <div class="footer-bottom">
+          <span>&copy; <span data-year>2026</span> Maggie Yan</span>
+          <span>Last updated <span data-updated>recently</span></span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
