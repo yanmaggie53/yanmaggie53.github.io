@@ -183,7 +183,23 @@
             <article class="project" data-methods="surveys, interviews, site audit, prototyping" data-domains="accessibility, inclusive design, makerspaces">
               <a class="project__link" href="projects/knapp-accessibility.html">
                 <div class="media">
-                  <img src="assets/img/projects/knapp-signs-hero.jpg" alt="Four of the AskKnapp signs, each styled like a social media post from the makerspace’s account: Need more or less light? Adjust this. Noise sensitive? Please take these. Ask us to grab anything! If you need accommodation, let us know." loading="lazy">
+                  <!-- One AskKnapp sign, the same as the hero on the project page, sized to the card. -->
+                  <div class="sign-card" aria-hidden="true">
+                    <div class="sign">
+                      <div class="sign__head">
+                        <img class="sign__avatar" src="assets/img/projects/knapp-sign-avatar.png" alt="" width="256" height="256" loading="lazy">
+                        <div class="sign__who">
+                          <b class="sign__name">AskKnapp <img class="sign__badge" src="assets/img/projects/knapp-sign-badge.png" alt="" width="64" height="62" loading="lazy"></b>
+                          <img class="sign__icons" src="assets/img/projects/knapp-sign-icons.png" alt="" width="600" height="93" loading="lazy">
+                        </div>
+                      </div>
+                      <p class="sign__text">Everybody works best in different ways, let us know what you need.</p>
+                      <div class="sign__foot">
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> 99+</span>
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> 99+</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="project__info">
                   <h3 class="project__title">Accessibility at the Knapp Makerspace</h3>

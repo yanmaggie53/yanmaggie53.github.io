@@ -1198,6 +1198,29 @@ div.tile { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .sign { animation: none; } }
 @media (max-width: 600px) { .sign { padding: 20px 20px 18px; } .sign__avatar { width: 54px; height: 54px; } }
 
+/* The same sign inside a project card's media box (the home page), sized to the card
+   with container units so it scales with the card. */
+.sign-card { position: absolute; inset: 0; display: grid; place-items: center; container-type: inline-size; }
+.sign-card img { position: static; inset: auto; object-fit: contain; }
+.sign-card .sign {
+  width: 78cqw;
+  padding: 4cqw 4.6cqw 3.4cqw;
+  border-radius: 3.2cqw;
+  box-shadow: 0 3.5cqw 8cqw rgba(16, 24, 48, 0.22), 0 0.3cqw 1cqw rgba(0, 0, 0, 0.06);
+  animation-name: sign-float-card;
+}
+.sign-card .sign__head { gap: 2.4cqw; }
+.sign-card .sign__avatar { width: 10cqw; height: 10cqw; }
+.sign-card .sign__who { gap: 1cqw; }
+.sign-card .sign__name { font-size: 3cqw; gap: 1.2cqw; }
+.sign-card .sign__badge { width: 3cqw; height: 3cqw; }
+.sign-card .sign__icons { height: 3.3cqw; width: auto; }
+.sign-card .sign__text { margin: 2.6cqw 0; font-size: 4.5cqw; }
+.sign-card .sign__foot { font-size: 2.4cqw; }
+.sign-card .sign__foot span { gap: 1cqw; }
+.sign-card .sign__foot svg { width: 3.2cqw; height: 3.2cqw; }
+@keyframes sign-float-card { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1cqw); } }
+
 /* A paper citation block */
 .paper-cite {
   display: grid;
