@@ -1172,6 +1172,32 @@ div.tile { cursor: default; }
 
 .cs-hero { margin-top: 40px; aspect-ratio: 16 / 9; }
 
+/* One AskKnapp sign, floating on the page (the hero of the Knapp accessibility page).
+   The text is real text; the goose, the badge and the icon row come from the Figma file. */
+.sign-hero { margin-top: 40px; padding: 28px 0 32px; display: grid; place-items: center; }
+.sign {
+  box-sizing: border-box;
+  width: min(580px, 100%);
+  padding: 26px 30px 22px;
+  border-radius: 20px;
+  background: #fff;
+  color: #0e0e0e;
+  box-shadow: 0 34px 80px rgba(16, 24, 48, 0.24), 0 2px 8px rgba(0, 0, 0, 0.06);
+  animation: sign-float 7s ease-in-out infinite;
+}
+.sign__head { display: flex; align-items: center; gap: 16px; }
+.sign__avatar { width: 66px; height: 66px; border-radius: 50%; flex: none; }
+.sign__who { display: grid; gap: 6px; justify-items: start; }
+.sign__name { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+.sign__badge { width: 20px; height: 20px; }
+.sign__icons { display: block; height: 22px; width: auto; }
+.sign__text { margin: 18px 0; font-weight: 700; font-size: clamp(23px, 3.3vw, 31px); line-height: 1.2; letter-spacing: -0.015em; }
+.sign__foot { display: flex; justify-content: space-between; color: #9a9a9a; font-size: 16px; }
+.sign__foot span { display: inline-flex; align-items: center; gap: 7px; }
+@keyframes sign-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .sign { animation: none; } }
+@media (max-width: 600px) { .sign { padding: 20px 20px 18px; } .sign__avatar { width: 54px; height: 54px; } }
+
 /* A paper citation block */
 .paper-cite {
   display: grid;
