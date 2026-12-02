@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D Printed Mouthguard to Treat Obstructive Sleep Apnea · Maggie Yan</title>
+  <title>Patient Dashboards for a 3D Printed Sleep Apnea Mouthguard · Maggie Yan</title>
   <meta name="description" content="Patient dashboards in Plotly Dash that bring a sleep apnea clinical study’s sleep, device, and survey data together night by night, plus the scripts behind them and a Blender animation of how the device works. Roche Lab, MIT IMES.">
 
   <script src="../assets/js/sky-time.js"></script>
@@ -37,7 +37,7 @@
       <a class="back-link" href="../#work">&larr; all work</a>
       <div>
         <span class="label">Case study</span>
-        <p class="cs-side-title">3D Printed Mouthguard to Treat Obstructive Sleep Apnea</p>
+        <p class="cs-side-title">Patient Dashboards for a 3D Printed Sleep Apnea Mouthguard</p>
       </div>
       <nav class="toc" aria-label="On this page">
         <ol>
@@ -62,7 +62,7 @@
           <span class="label">MIT IMES · Roche Lab</span>
           <span class="label">Data visualization</span>
         </div>
-        <h1 class="cs-title cs-title--long">3D Printed Mouthguard to Treat <em>Obstructive Sleep Apnea</em></h1>
+        <h1 class="cs-title cs-title--long"><em>Patient Dashboards</em> for a 3D Printed Sleep Apnea Mouthguard</h1>
         <p class="cs-summary">ZzAlign is a 3D printed mouthguard for obstructive sleep apnea being developed in the Roche Lab at MIT, and I joined the project in fall 2025 as an undergraduate research assistant. My main piece has been the patient dashboards, a Plotly Dash interface that brings each trial participant’s sleep study data, device data, and survey responses together night by night, along with the scripts that turn the raw exports into something the dashboard can read. Along the way I also made a short 3D animation in Blender that explains how the device works, helped make the mouthguards themselves, and ran the recruitment campaign for the clinical study.</p>
       </header>
 
@@ -79,7 +79,7 @@
         <div class="wide"><dt class="label">Data</dt><dd>One participant’s three trial nights so far. Nox T3 home sleep recordings scored in Noxturnal, which give a respiratory report and a multi-channel EDF signal file for each night, pressure logs from the suction pump, and pre- and post-trial survey responses</dd></div>
         <div><dt class="label">Tools</dt><dd>Plotly Dash, Python (pandas, MNE, SciPy, pdfplumber, watchdog), Blender, Autodesk Fusion, Shapr3D</dd></div>
         <div><dt class="label">Code</dt><dd><a href="https://github.com/yanmaggie53/zzAlign-patient-dashboard">zzAlign-patient-dashboard &#8599;</a><br><a href="https://github.com/yanmaggie53/zzAlign-signal-scripting">zzAlign-signal-scripting &#8599;</a></dd></div>
-        <div><dt class="label">Project site</dt><dd><a href="https://sites.google.com/view/zzalign">sites.google.com/view/zzalign &#8599;</a></dd></div>
+        <div><dt class="label">Dashboard</dt><dd><a href="../zzalign-dashboard/">View a snapshot of the dashboard &#8599;</a>, prototype 4 with the first participant’s nights. The live app runs locally from the repo.</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
@@ -170,10 +170,6 @@
           <div class="media" style="aspect-ratio:16/10"><img src="../assets/img/projects/zzalign-blender-device.jpg" alt="The same model with the night guard and cup added in cyan around the front of the tongue, and the material panel open on the right" loading="lazy"></div>
           <figcaption>The two Blender scenes behind the animation. The apnea clip on the left, with the blue spheres standing in for airflow, and the device clip on the right once the guard and cup were in.</figcaption>
         </figure>
-        <figure class="figure">
-          <div class="media" style="aspect-ratio:1080/648"><img src="../assets/img/projects/zzalign-sketch-cup.jpg" alt="A grey Blender render of the tongue and cup with a yellow line drawn over it tracing where the tongue should sit inside the cup, and a small arrow pointing at the back of the tongue" loading="lazy"></div>
-          <figcaption>A note from one working-group meeting, drawn over a render. The yellow line is how far into the cup the tongue should be pulled, which is further than I had it.</figcaption>
-        </figure>
       </section>
 
       <section class="cs-section" id="findings">
@@ -192,7 +188,7 @@
         <span class="label">06 · Outcome</span>
         <h2>What came out of it</h2>
         <div class="prose">
-          <p>The dashboard runs on the lab machine as the fourth prototype, with the first participant’s three nights loaded, and both repositories are public. The <a href="https://github.com/yanmaggie53/zzAlign-patient-dashboard">dashboard repository</a> has the Dash app, the sample data, and the steps for adding a night. The <a href="https://github.com/yanmaggie53/zzAlign-signal-scripting">scripting repository</a> has the three conversion scripts and the watcher that feeds the dashboard. As of spring 2026 the device-side cards for suction stability and mean suction still read “data pending,” because the pump log format is decoded but not yet plotted, and bringing the surveys in from REDCap is the next step.</p>
+          <p>The dashboard runs on the lab machine as the fourth prototype, with the first participant’s three nights loaded, and both repositories are public. Since the app only runs locally, there’s also a <a href="../zzalign-dashboard/">snapshot of the dashboard on this site</a>, with the first participant’s nights and both timeline views. The <a href="https://github.com/yanmaggie53/zzAlign-patient-dashboard">dashboard repository</a> has the Dash app, the sample data, and the steps for adding a night. The <a href="https://github.com/yanmaggie53/zzAlign-signal-scripting">scripting repository</a> has the three conversion scripts and the watcher that feeds the dashboard. As of spring 2026 the device-side cards for suction stability and mean suction still read “data pending,” because the pump log format is decoded but not yet plotted, and bringing the surveys in from REDCap is the next step.</p>
           <p>Outside the dashboards, I processed participants’ dental scans into personalized mouthguard designs in Autodesk Fusion and thermoformed the guards used in testing, cast a silicone tongue from 3D printed molds for the benchtop anatomical model the lab uses to refine the design, and pitched and ran the Facebook ad campaign for recruitment, which drew around four hundred interested people. The animation below is the one I made for the lab’s presentations and pitches.</p>
         </div>
         <figure class="figure" style="margin-top:28px">

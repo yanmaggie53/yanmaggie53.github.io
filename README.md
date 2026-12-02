@@ -46,6 +46,7 @@ assets/js/guide-map.js     the clickable guide map on the Knapp accessibility pa
 - **Images:** swap a `<div class="media__placeholder">…</div>` for `<img src="assets/img/…" alt="…">` (keep it inside the `.media` box).
 - **CV:** replace `assets/Maggie_Yan_CV.pdf` (keep the file name) and update the "Updated" date on `about.html`. The About page draws it as pages and offers a download.
 - **Guide map** (`projects/knapp-accessibility.html`)**:** the `.vn__grid` is the Figma board as HTML, one `.vn__card` button per card and no image. Colours are the `vn--green` / `vn--purple` / `vn--blue` / `vn--grey` classes; `vn__head` and `vn__col` pin a cell to the third column. `assets/js/guide-map.js` grows a card when it's clicked.
+- `zzalign-dashboard/`: a static snapshot of the ZzAlign Dash prototype, made by capturing the running app’s DOM and redrawing the two timeline graphs from `figures.js` with plotly.js. Regenerate it from the dashboard repo rather than editing it by hand.
 - **Any PDF on a page:** `<div class="pdf" data-pdf="path.pdf"><div class="pdf__pages"></div></div>` plus `assets/js/pdf-reader.js`. Add `pdf--framed` to scroll it inside a window.
 - **What the sidebar says you're doing** (based on the time in Wellesley): `HOME_STATUS` at the top of `assets/js/site.js`.
 - **Mode colors:** the `:root[data-mode="…"]` blocks at the top of `assets/css/style.css`.
