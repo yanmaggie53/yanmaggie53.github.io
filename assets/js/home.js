@@ -1,5 +1,5 @@
 /* home.js — the home page.
-   - research interests: a constellation, in ink by day and glowing at night
+   - research interests: a flock on wires by day, a constellation at night
    - research / practice switch + filters
    - video previews on project cards
    - the garden: build one before you go (saved for next visit) */
@@ -14,13 +14,18 @@
   function mode() { return document.documentElement.getAttribute('data-mode'); }
   function store(kind) { try { return window[kind]; } catch (err) { return null; } }
 
-  /* ---------- research interests: a constellation, in the sky's colours ---------- */
+  /* ---------- research interests: a flock by day, a constellation by night ---------- */
 
-  // The five themes sit at --x/--y (in the HTML), each a dot with its name above or
-  // below it. The projects are smaller dots: each lists its themes, and a line joins
-  // it to each of them. It's drawn in ink by day and glows after sunset. Pointing
-  // at a theme lights up its projects and lines and writes what's inside it under
-  // the figure; a click keeps it there, and a click anywhere else lets it go.
+  // The five themes sit at --x/--y (in the HTML), each a point with its name above or
+  // below it. The projects are smaller points: each lists its themes, and a line joins
+  // it to each of them. By day every point is a bird standing on it, with the lines
+  // as wires meeting at its feet: each theme has its own colour (--bird) and plumage
+  // (data-plumage), a project bird takes its first theme's colour and plumage on the
+  // body and its second theme's on the wing, and a bird in two themes is a cross of
+  // the two. From sunset the birds leave and the points glow as a constellation.
+  // Pointing at a theme lights up its projects and lines and writes what's inside it
+  // under the figure; a click keeps it there, and a click anywhere else lets it go.
+  var BIRDS_OUT = { sunrise: true, day: true, afternoon: true };
   function setupInterests() {
     var fig = document.querySelector('[data-interests]');
     if (!fig) return;
@@ -29,36 +34,78 @@
     var key = fig.querySelector('[data-key]');
     var themes = Array.prototype.slice.call(fig.querySelectorAll('.ri__theme'));
     var projects = Array.prototype.slice.call(fig.querySelectorAll('.ri__project'));
-    var restKey = key.innerHTML;
+    var nightKey = key.innerHTML;
+    var dayKey = key.dataset.day;
     var byId = {};
     var lines = [];
     var selected = null;
 
+    function birdsOut() { return !!BIRDS_OUT[mode()]; }
     themes.forEach(function (t) { byId[t.dataset.theme] = t; });
     function themesOf(p) {
       return (p.dataset.themes || '').split(/\s+/).map(function (id) { return byId[id]; }).filter(Boolean);
     }
     projects.forEach(function (p) {
       themesOf(p).forEach(function (t) {
-        var el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        var el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         svg.appendChild(el);
         lines.push({ el: el, theme: t, project: p });
       });
     });
 
+    // A bird, assembled from the parts in .ri__parts. `body` and `wing` are the themes
+    // it takes after (the same one for a bird of one theme). Birds on the left half of
+    // the field face right and the rest face left, so the flock looks inward.
+    function plumage(kind, where) {
+      if (!kind || kind === 'plain') return '';
+      return '<g class="bird__plumage bird__plumage--' + where + '" data-plumage="' + kind + '" clip-path="url(#ri-clip-' + where + ')"><use href="#ri-plumage-' + kind + '"/></g>';
+    }
+    function bird(body, wing, faceLeft) {
+      var el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      var own = body === wing;
+      var bc = body.style.getPropertyValue('--bird').trim();
+      var wc = wing.style.getPropertyValue('--bird').trim();
+      el.setAttribute('class', 'ri__bird');
+      el.setAttribute('viewBox', '0 0 48 40');
+      el.style.setProperty('--b', bc);
+      el.style.setProperty('--w', own ? 'color-mix(in srgb, ' + bc + ' 78%, #1d1f26)' : wc);
+      el.style.setProperty('--pb', 'color-mix(in srgb, ' + bc + ' 45%, #fff)');
+      el.style.setProperty('--pw', 'color-mix(in srgb, ' + (own ? bc : wc) + ' 45%, #fff)');
+      var parts = '<use class="bird__tail" href="#ri-tail"/><use class="bird__body" href="#ri-body"/>' +
+        (own ? '' : plumage(body.dataset.plumage, 'breast')) +
+        '<use class="bird__wing" href="#ri-wing"/>' + plumage(wing.dataset.plumage, 'wing') +
+        '<path class="bird__beak" d="M39.5 9.5 L47 11.5 L39.5 13.5 Z"/><circle class="bird__eye" cx="35" cy="10" r="1.6"/>' +
+        '<path class="bird__legs" d="M27 32.5 L25.5 40 M22.5 32 L23 40 M22 40 H27"/>';
+      el.innerHTML = faceLeft ? '<g transform="matrix(-1 0 0 1 48 0)">' + parts + '</g>' : parts;
+      return el;
+    }
+    function facesLeft(el) { return parseFloat(el.style.getPropertyValue('--x')) > 50; }
+    if (fig.querySelector('.ri__parts') && themes.every(function (t) { return t.style.getPropertyValue('--bird'); })) {
+      themes.forEach(function (t) { t.querySelector('.ri__dot').appendChild(bird(t, t, facesLeft(t))); });
+      projects.forEach(function (p) {
+        var th = themesOf(p);
+        if (th.length) p.querySelector('a').appendChild(bird(th[0], th[1] || th[0], facesLeft(p)));
+      });
+      fig.classList.add('has-birds');
+    }
+
     function centre(el) {
       var r = el.getBoundingClientRect(), f = field.getBoundingClientRect();
       return { x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2 };
     }
+    // Straight lines at night; by day each one sags a little, like wire.
     function draw() {
+      var sag = birdsOut() && fig.classList.contains('has-birds');
       svg.setAttribute('viewBox', '0 0 ' + field.clientWidth + ' ' + field.clientHeight);
       lines.forEach(function (l) {
         var a = centre(l.theme.querySelector('.ri__dot'));
         var b = centre(l.project.querySelector('.ri__star'));
-        l.el.setAttribute('x1', a.x.toFixed(1));
-        l.el.setAttribute('y1', a.y.toFixed(1));
-        l.el.setAttribute('x2', b.x.toFixed(1));
-        l.el.setAttribute('y2', b.y.toFixed(1));
+        var d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1);
+        if (sag) {
+          var len = Math.hypot(b.x - a.x, b.y - a.y);
+          d += ' Q' + ((a.x + b.x) / 2).toFixed(1) + ' ' + ((a.y + b.y) / 2 + Math.min(18, len * 0.12)).toFixed(1);
+        } else d += ' L';
+        l.el.setAttribute('d', d + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1));
       });
     }
 
@@ -70,7 +117,11 @@
       lines.forEach(function (l) { l.el.classList.toggle('is-lit', on && (l.theme === t || l.project === p)); });
     }
     function describe(t) {
-      if (!t) { key.innerHTML = restKey; return; }
+      if (!t) {
+        if (birdsOut() && dayKey && fig.classList.contains('has-birds')) key.textContent = dayKey;
+        else key.innerHTML = nightKey;
+        return;
+      }
       key.textContent = '';
       var b = document.createElement('b');
       b.textContent = t.querySelector('.ri__chip').textContent.trim();
@@ -101,6 +152,7 @@
       chip.addEventListener('pointerenter', function () { light(t); describe(t); });
       chip.addEventListener('focus', function () { light(t); describe(t); });
       chip.addEventListener('click', function () { select(selected === t ? null : t); });
+      t.querySelector('.ri__dot').addEventListener('pointerenter', function () { light(t); describe(t); });
     });
     projects.forEach(function (p) {
       var a = p.querySelector('a');
@@ -118,8 +170,10 @@
 
     var timer;
     window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(draw, 100); });
+    document.addEventListener('modechange', function () { draw(); rest(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     draw();
+    rest();
   }
 
   /* ---------- research / practice ---------- */

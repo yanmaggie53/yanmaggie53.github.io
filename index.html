@@ -81,30 +81,50 @@
       <!-- Research interests: five themes and the projects under them.
            Each theme sits at --x/--y (percent of the field). data-label puts its name above or
            below the dot; data-about is the list of focus areas written under the figure when
-           someone points at the theme. Each project lists its themes in data-themes and is a
-           small dot joined to them; it is all drawn in ink by day and glows after sunset. data-side="left" opens a project's name leftward. -->
+           someone points at the theme. Each project lists its themes in data-themes and is
+           joined to them by a line. data-side="left" opens a project's name leftward.
+           By day it is a flock on wires: each theme is a bird of its own colour (--bird) and
+           plumage (data-plumage: plain, spots, bars, streaks or weave), each project a smaller
+           bird perched where its wires meet, and a project in two themes wears the first
+           theme's colour on its body and the second's on its wing, each with its own plumage.
+           home.js builds the birds from the parts in the .ri__parts svg. From sunset the birds
+           leave and the same points glow as a constellation. -->
       <section class="interests" aria-labelledby="interests-title">
         <span class="label" id="interests-title">Research interests</span>
         <figure class="ri" data-interests>
+          <svg class="ri__parts" width="0" height="0" aria-hidden="true">
+            <defs>
+              <path id="ri-body" d="M26 8 C29 4 36 3 40 9 C41.5 11 41 14.5 39 16.5 C41 22 37.5 30.5 28 32.5 C22 33.5 15.5 31.5 12 27.5 C9.5 24.5 10 18 14 14 C17 10.5 22 8 26 8 Z"/>
+              <path id="ri-wing" d="M23 12 C31 11 34.5 18 30 24 C26 28.5 17 30.5 8.5 28.5 C12 22.5 15.5 14.5 23 12 Z"/>
+              <path id="ri-tail" d="M15 22 L3.5 33.5 L8 36 L16.5 28 Z"/>
+              <path id="ri-breast" d="M39 16.5 C41 22 37.5 30.5 28 32.5 C22 33.5 15.5 31.5 12 27.5 C20 27 27 24 32 18 Z"/>
+              <clipPath id="ri-clip-wing"><use href="#ri-wing"/></clipPath>
+              <clipPath id="ri-clip-breast"><use href="#ri-breast"/></clipPath>
+              <g id="ri-plumage-spots"><circle cx="15" cy="21" r="1.7"/><circle cx="21" cy="16" r="1.7"/><circle cx="24" cy="23" r="1.7"/><circle cx="13" cy="26.5" r="1.7"/><circle cx="19" cy="26" r="1.7"/><circle cx="28" cy="17" r="1.7"/><circle cx="30" cy="27" r="1.7"/><circle cx="35" cy="22" r="1.7"/><circle cx="24" cy="30" r="1.7"/><circle cx="31" cy="20" r="1.7"/></g>
+              <g id="ri-plumage-bars"><path d="M0 15 H48 M0 19.5 H48 M0 24 H48 M0 28.5 H48 M0 33 H48"/></g>
+              <g id="ri-plumage-streaks"><path d="M4 30 L22 10 M9 34 L30 11 M14 36 L38 12 M20 38 L44 14 M26 40 L48 18"/></g>
+              <g id="ri-plumage-weave"><path d="M4 30 L22 10 M11 35 L32 11 M18 38 L42 12 M26 40 L48 18 M6 12 L30 36 M12 8 L38 34 M20 8 L46 32"/></g>
+            </defs>
+          </svg>
           <div class="ri__field">
             <ul class="ri__themes">
-              <li class="ri__theme" data-theme="trust" data-label="above" data-about="transparency, adoption, explainable AI, and anthropomorphic systems" style="--x:18.75%;--y:17%">
+              <li class="ri__theme" data-theme="trust" data-label="above" data-about="transparency, adoption, explainable AI, and anthropomorphic systems" data-plumage="spots" style="--x:18.75%;--y:17%;--bird:#4a6ea8">
                 <button type="button" class="ri__chip" aria-pressed="false">AI trust</button>
                 <span class="ri__dot" aria-hidden="true"></span>
               </li>
-              <li class="ri__theme" data-theme="health" data-label="above" data-about="mental health technology and medical devices" style="--x:81.25%;--y:17%">
+              <li class="ri__theme" data-theme="health" data-label="above" data-about="mental health technology and medical devices" data-plumage="plain" style="--x:81.25%;--y:17%;--bird:#c75540">
                 <button type="button" class="ri__chip" aria-pressed="false">health</button>
                 <span class="ri__dot" aria-hidden="true"></span>
               </li>
-              <li class="ri__theme" data-theme="usability" data-label="below" data-about="accessible and inclusive design, and maker environments" style="--x:12.5%;--y:74%">
+              <li class="ri__theme" data-theme="usability" data-label="below" data-about="accessible and inclusive design, and maker environments" data-plumage="bars" style="--x:12.5%;--y:74%;--bird:#c8961e">
                 <span class="ri__dot" aria-hidden="true"></span>
                 <button type="button" class="ri__chip" aria-pressed="false">usability</button>
               </li>
-              <li class="ri__theme" data-theme="decisions" data-label="below" data-about="AI-assisted decision support, and clinician- and patient-facing systems" style="--x:87.5%;--y:74%">
+              <li class="ri__theme" data-theme="decisions" data-label="below" data-about="AI-assisted decision support, and clinician- and patient-facing systems" data-plumage="streaks" style="--x:87.5%;--y:74%;--bird:#2f8c7c">
                 <span class="ri__dot" aria-hidden="true"></span>
                 <button type="button" class="ri__chip" aria-pressed="false">decision-making</button>
               </li>
-              <li class="ri__theme" data-theme="cocreation" data-label="below" data-about="human–AI co-creation and collaborative design" style="--x:50%;--y:84%">
+              <li class="ri__theme" data-theme="cocreation" data-label="below" data-about="human–AI co-creation and collaborative design" data-plumage="weave" style="--x:50%;--y:84%;--bird:#7d4f96">
                 <span class="ri__dot" aria-hidden="true"></span>
                 <button type="button" class="ri__chip" aria-pressed="false">co-creation</button>
               </li>
@@ -121,7 +141,7 @@
             </ul>
             <svg class="ri__lines" aria-hidden="true"></svg>
           </div>
-          <figcaption class="ri__key" data-key>Point at a theme to see what’s inside it. The small dots are projects, joined to their themes.</figcaption>
+          <figcaption class="ri__key" data-key data-day="Point at a theme to see what’s inside it. The big birds are my five themes and the small ones are projects, perched where their wires meet. A small bird in two colours belongs to two themes.">Point at a theme to see what’s inside it. The small dots are projects, joined to their themes.</figcaption>
         </figure>
       </section>
 
