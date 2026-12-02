@@ -1172,54 +1172,19 @@ div.tile { cursor: default; }
 
 .cs-hero { margin-top: 40px; aspect-ratio: 16 / 9; }
 
-/* One AskKnapp sign, floating on the page (the hero of the Knapp accessibility page).
-   The text is real text; the goose, the badge and the icon row come from the Figma file. */
+/* One AskKnapp sign, exactly as designed in Figma (a cut-out with transparent corners),
+   floating on the Knapp accessibility page as its hero. */
 .sign-hero { margin-top: 40px; padding: 28px 0 32px; display: grid; place-items: center; }
-.sign {
-  box-sizing: border-box;
+.sign-hero__img {
   width: min(580px, 100%);
-  padding: 26px 30px 22px;
-  border-radius: 20px;
-  background: #fff;
-  color: #0e0e0e;
-  box-shadow: 0 34px 80px rgba(16, 24, 48, 0.24), 0 2px 8px rgba(0, 0, 0, 0.06);
+  height: auto;
+  filter: drop-shadow(0 26px 34px rgba(16, 24, 48, 0.26));
   animation: sign-float 7s ease-in-out infinite;
 }
-.sign__head { display: flex; align-items: center; gap: 16px; }
-.sign__avatar { width: 66px; height: 66px; border-radius: 50%; flex: none; }
-.sign__who { display: grid; gap: 6px; justify-items: start; }
-.sign__name { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
-.sign__badge { width: 20px; height: 20px; }
-.sign__icons { display: block; height: 22px; width: auto; }
-.sign__text { margin: 18px 0; font-weight: 700; font-size: clamp(23px, 3.3vw, 31px); line-height: 1.2; letter-spacing: -0.015em; }
-.sign__foot { display: flex; justify-content: space-between; color: #9a9a9a; font-size: 16px; }
-.sign__foot span { display: inline-flex; align-items: center; gap: 7px; }
 @keyframes sign-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@media (prefers-reduced-motion: reduce) { .sign { animation: none; } }
-@media (max-width: 600px) { .sign { padding: 20px 20px 18px; } .sign__avatar { width: 54px; height: 54px; } }
-
-/* The same sign inside a project card's media box (the home page), sized to the card
-   with container units so it scales with the card. */
-.sign-card { position: absolute; inset: 0; display: grid; place-items: center; container-type: inline-size; }
-.sign-card img { position: static; inset: auto; object-fit: contain; }
-.sign-card .sign {
-  width: 78cqw;
-  padding: 4cqw 4.6cqw 3.4cqw;
-  border-radius: 3.2cqw;
-  box-shadow: 0 3.5cqw 8cqw rgba(16, 24, 48, 0.22), 0 0.3cqw 1cqw rgba(0, 0, 0, 0.06);
-  animation-name: sign-float-card;
-}
-.sign-card .sign__head { gap: 2.4cqw; }
-.sign-card .sign__avatar { width: 10cqw; height: 10cqw; }
-.sign-card .sign__who { gap: 1cqw; }
-.sign-card .sign__name { font-size: 3cqw; gap: 1.2cqw; }
-.sign-card .sign__badge { width: 3cqw; height: 3cqw; }
-.sign-card .sign__icons { height: 3.3cqw; width: auto; }
-.sign-card .sign__text { margin: 2.6cqw 0; font-size: 4.5cqw; }
-.sign-card .sign__foot { font-size: 2.4cqw; }
-.sign-card .sign__foot span { gap: 1cqw; }
-.sign-card .sign__foot svg { width: 3.2cqw; height: 3.2cqw; }
-@keyframes sign-float-card { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1cqw); } }
+@media (prefers-reduced-motion: reduce) { .sign-hero__img { animation: none; } }
+/* The same sign filling a project card on the home page: the card becomes the sign. */
+.media img.sign-fill { object-fit: contain; background: #fff; }
 
 /* A paper citation block */
 .paper-cite {
