@@ -53,9 +53,9 @@
       });
     });
 
-    // A bird, assembled from the parts in .ri__parts. `body` and `wing` are the themes
-    // it takes after (the same one for a bird of one theme). Birds on the left half of
-    // the field face right and the rest face left, so the flock looks inward.
+    // A bird in flight, assembled from the parts in .ri__parts. `body` and `wing` are the
+    // themes it takes after (the same one for a bird of one theme). Birds on the left half
+    // of the field fly right and the rest fly left, so the flock heads inward.
     function plumage(kind, where) {
       if (!kind || kind === 'plain') return '';
       return '<g class="bird__plumage bird__plumage--' + where + '" data-plumage="' + kind + '" clip-path="url(#ri-clip-' + where + ')"><use href="#ri-plumage-' + kind + '"/></g>';
@@ -66,17 +66,16 @@
       var bc = body.style.getPropertyValue('--bird').trim();
       var wc = wing.style.getPropertyValue('--bird').trim();
       el.setAttribute('class', 'ri__bird');
-      el.setAttribute('viewBox', '0 0 48 40');
+      el.setAttribute('viewBox', '0 0 56 36');
       el.style.setProperty('--b', bc);
       el.style.setProperty('--w', own ? 'color-mix(in srgb, ' + bc + ' 78%, #1d1f26)' : wc);
       el.style.setProperty('--pb', 'color-mix(in srgb, ' + bc + ' 45%, #fff)');
       el.style.setProperty('--pw', 'color-mix(in srgb, ' + (own ? bc : wc) + ' 45%, #fff)');
-      var parts = '<use class="bird__tail" href="#ri-tail"/><use class="bird__body" href="#ri-body"/>' +
-        (own ? '' : plumage(body.dataset.plumage, 'breast')) +
+      var parts = '<use class="bird__tail" href="#ri-tail"/><use class="bird__wing bird__wing--under" href="#ri-wing-under"/>' +
+        '<use class="bird__body" href="#ri-body"/>' + (own ? '' : plumage(body.dataset.plumage, 'breast')) +
         '<use class="bird__wing" href="#ri-wing"/>' + plumage(wing.dataset.plumage, 'wing') +
-        '<path class="bird__beak" d="M39.5 9.5 L47 11.5 L39.5 13.5 Z"/><circle class="bird__eye" cx="35" cy="10" r="1.6"/>' +
-        '<path class="bird__legs" d="M27 32.5 L25.5 40 M22.5 32 L23 40 M22 40 H27"/>';
-      el.innerHTML = faceLeft ? '<g transform="matrix(-1 0 0 1 48 0)">' + parts + '</g>' : parts;
+        '<path class="bird__beak" d="M50 15.8 L56 17.2 L50 18.6 Z"/><circle class="bird__eye" cx="46" cy="16.3" r="1.3"/>';
+      el.innerHTML = faceLeft ? '<g transform="matrix(-1 0 0 1 56 0)">' + parts + '</g>' : parts;
       return el;
     }
     function facesLeft(el) { return parseFloat(el.style.getPropertyValue('--x')) > 50; }
@@ -93,18 +92,24 @@
       var r = el.getBoundingClientRect(), f = field.getBoundingClientRect();
       return { x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2 };
     }
-    // Straight lines at night; by day each one sags a little, like wire.
+    // Straight lines between the points at night. By day each one is a flight path from the
+    // theme bird to the project bird: it starts and ends just clear of each bird and bows
+    // upward a little, and the CSS dots it.
     function draw() {
-      var sag = birdsOut() && fig.classList.contains('has-birds');
+      var fly = birdsOut() && fig.classList.contains('has-birds');
       svg.setAttribute('viewBox', '0 0 ' + field.clientWidth + ' ' + field.clientHeight);
       lines.forEach(function (l) {
         var a = centre(l.theme.querySelector('.ri__dot'));
         var b = centre(l.project.querySelector('.ri__star'));
-        var d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1);
-        if (sag) {
-          var len = Math.hypot(b.x - a.x, b.y - a.y);
-          d += ' Q' + ((a.x + b.x) / 2).toFixed(1) + ' ' + ((a.y + b.y) / 2 + Math.min(18, len * 0.12)).toFixed(1);
-        } else d += ' L';
+        var d;
+        if (fly) {
+          var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+          var ux = dx / len, uy = dy / len;
+          a = { x: a.x + ux * 15, y: a.y + uy * 15 };
+          b = { x: b.x - ux * 9, y: b.y - uy * 9 };
+          d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+            ' Q' + ((a.x + b.x) / 2).toFixed(1) + ' ' + ((a.y + b.y) / 2 - Math.min(16, len * 0.1)).toFixed(1);
+        } else d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' L';
         l.el.setAttribute('d', d + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1));
       });
     }

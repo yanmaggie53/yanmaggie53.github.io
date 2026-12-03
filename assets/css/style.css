@@ -798,23 +798,23 @@ p { margin: 0; }
 /* Drawn in ink by day; from sunset the dots glow. */
 :root[data-mode="sunset"] .ri__dot, :root[data-mode="night"] .ri__dot { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 :root[data-mode="night"] .ri__lines path:not(.is-lit) { opacity: 0.6; }
-/* By day the figure is a flock. home.js builds a bird for every theme and project out of the
-   parts in .ri__parts and puts it in the point's dot, standing with its feet on the point, so
-   the wires meet at its feet. --b is the body colour, --w the wing colour, --pb and --pw the
-   plumage colours on each. The dots step back while the birds are out. */
+/* By day the figure is a flock in flight. home.js builds a bird for every theme and project
+   out of the parts in .ri__parts and centres it on the point, so the flight paths run from
+   bird to bird. --b is the body colour, --w the wing colour, --pb and --pw the plumage
+   colours on each. The dots step back while the birds are out. */
 .ri__parts { position: absolute; }
 .ri__bird {
   position: absolute;
   left: 50%;
-  bottom: 50%;
-  width: 24px;
+  top: 50%;
+  width: 26px;
   max-width: none;
   height: auto;
   overflow: visible;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   transition: opacity 0.7s ease, transform 0.5s var(--ease);
 }
-.ri__dot .ri__bird { width: 38px; }
+.ri__dot .ri__bird { width: 44px; }
 .ri__bird .bird__body { fill: var(--b); }
 .ri__bird .bird__wing, .ri__bird .bird__tail { fill: var(--w); }
 .ri__bird .bird__plumage--breast { color: var(--pb); }
@@ -825,17 +825,24 @@ p { margin: 0; }
 .ri__bird .bird__plumage[data-plumage="weave"] { fill: none; stroke: currentColor; stroke-width: 1.7; }
 .ri__bird .bird__eye { fill: #1d1f26; }
 .ri__bird .bird__beak { fill: #3a3326; }
-.ri__bird .bird__legs { fill: none; stroke: #3a3a40; stroke-width: 2; stroke-linecap: round; }
+.ri__bird .bird__wing--under { opacity: 0.85; }
 .ri__project a:hover .ri__bird, .ri__project a:focus-visible .ri__bird, .ri__project.is-lit .ri__bird,
-.ri__theme.is-lit .ri__bird { transform: translate(-50%, -3px); }
-/* While the birds are out (sunrise, day, afternoon): the dots go clear, and the two themes
-   named above their point make room for the bird standing on it. */
+.ri__theme.is-lit .ri__bird { transform: translate(-50%, calc(-50% - 3px)); }
+/* While the birds are out (sunrise, day, afternoon): the dots go clear, the lines become
+   dotted flight paths that drift from theme to project when lit, the two themes named above
+   their point leave room for the wings, and a project's name sits clear of its bird. */
 :root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__dot,
 :root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__star { background: transparent; box-shadow: none; transform: none; }
-:root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__theme[data-label="above"] { gap: 30px; top: calc(var(--y) + 14px); }
-:root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__name { top: 0; }
+:root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__theme[data-label="above"] { gap: 16px; }
+:root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__name { left: calc(100% + 6px); }
+:root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__project[data-side="left"] .ri__name { left: auto; right: calc(100% + 6px); }
+:root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__lines path { stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; }
+@keyframes ri-drift { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__lines path.is-lit { animation: ri-drift 1.2s linear infinite; }
+}
 /* From sunset the birds leave and the constellation takes over. */
-:root[data-mode="sunset"] .ri__bird, :root[data-mode="night"] .ri__bird { opacity: 0; transform: translate(-50%, -12px); pointer-events: none; }
+:root[data-mode="sunset"] .ri__bird, :root[data-mode="night"] .ri__bird { opacity: 0; transform: translate(-50%, calc(-50% - 12px)); pointer-events: none; }
 /* On phones there's no room to scatter them: the themes are a plain row of chips. */
 @media (max-width: 600px) {
   .ri__field { height: auto !important; }
