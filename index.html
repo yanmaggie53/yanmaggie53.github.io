@@ -87,9 +87,10 @@
            plumage (data-plumage: plain, spots, bars, streaks or weave), each project a smaller
            bird perched on its point, and a project in two themes wears the first theme's colour
            on its body and the second's on its wing, each with its own plumage. By day the lines
-           are wires strung between a pole on each side of the field, sagging a little, and each
-           bird perches where its wires meet. home.js builds the birds from the parts in the
-           .ri__parts svg and draws the wires and poles. From sunset the birds and poles go, and
+           are wires, sagging a little, strung between a pole on each side of the field: a theme
+           with data-pole="left" or "right" carries its wires on to that pole, and every other
+           wire stops at its last bird. home.js builds the birds from the parts in the .ri__parts
+           svg and draws the wires and poles. From sunset the birds and poles go, and
            the same points, joined by the same lines now straight, glow as a constellation. -->
       <section class="interests" aria-labelledby="interests-title">
         <span class="label" id="interests-title">Research interests</span>
@@ -110,19 +111,19 @@
           </svg>
           <div class="ri__field">
             <ul class="ri__themes">
-              <li class="ri__theme" data-theme="trust" data-label="above" data-about="transparency, adoption, explainable AI, and anthropomorphic systems" data-plumage="spots" style="--x:18.75%;--y:17%;--bird:#4a6ea8">
+              <li class="ri__theme" data-theme="trust" data-label="above" data-pole="left" data-about="transparency, adoption, explainable AI, and anthropomorphic systems" data-plumage="spots" style="--x:18.75%;--y:17%;--bird:#4a6ea8">
                 <button type="button" class="ri__chip" aria-pressed="false">AI trust</button>
                 <span class="ri__dot" aria-hidden="true"></span>
               </li>
-              <li class="ri__theme" data-theme="health" data-label="above" data-about="mental health technology and medical devices" data-plumage="plain" style="--x:81.25%;--y:17%;--bird:#c75540">
+              <li class="ri__theme" data-theme="health" data-label="above" data-pole="right" data-about="mental health technology and medical devices" data-plumage="plain" style="--x:81.25%;--y:17%;--bird:#c75540">
                 <button type="button" class="ri__chip" aria-pressed="false">health</button>
                 <span class="ri__dot" aria-hidden="true"></span>
               </li>
-              <li class="ri__theme" data-theme="usability" data-label="below" data-about="accessible and inclusive design, and maker environments" data-plumage="bars" style="--x:12.5%;--y:74%;--bird:#c8961e">
+              <li class="ri__theme" data-theme="usability" data-label="below" data-pole="left" data-about="accessible and inclusive design, and maker environments" data-plumage="bars" style="--x:12.5%;--y:74%;--bird:#c8961e">
                 <span class="ri__dot" aria-hidden="true"></span>
                 <button type="button" class="ri__chip" aria-pressed="false">usability</button>
               </li>
-              <li class="ri__theme" data-theme="decisions" data-label="below" data-about="AI-assisted decision support, and clinician- and patient-facing systems" data-plumage="streaks" style="--x:87.5%;--y:74%;--bird:#2f8c7c">
+              <li class="ri__theme" data-theme="decisions" data-label="below" data-pole="right" data-about="AI-assisted decision support, and clinician- and patient-facing systems" data-plumage="streaks" style="--x:87.5%;--y:74%;--bird:#2f8c7c">
                 <span class="ri__dot" aria-hidden="true"></span>
                 <button type="button" class="ri__chip" aria-pressed="false">decision-making</button>
               </li>

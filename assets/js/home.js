@@ -65,16 +65,16 @@
       (parent || wires).appendChild(el);
       return el;
     }
-    // Every point (a theme's dot or a project's star) can carry a wire out to the pole on
-    // either side; draw() uses the ones it needs.
-    function point(el) {
-      var pt = { el: el, left: path('ri__end'), right: path('ri__end') };
+    // Every point (a theme's dot or a project's star) is a stop on the wires. A theme with
+    // data-pole="left" or "right" strings its wires on to that pole.
+    function point(el, pole) {
+      var pt = { el: el, pole: pole || '', run: pole ? path('ri__end') : null };
       points.push(pt);
       return pt;
     }
     themes.forEach(function (t) {
       byId[t.dataset.theme] = t;
-      themePoint[t.dataset.theme] = point(t.querySelector('.ri__dot'));
+      themePoint[t.dataset.theme] = point(t.querySelector('.ri__dot'), t.dataset.pole);
     });
     function themesOf(p) {
       return (p.dataset.themes || '').split(/\s+/).map(function (id) { return byId[id]; }).filter(Boolean);
@@ -130,11 +130,12 @@
     // By day the lines are wires strung between a pole on each side of the field, and
     // every bird stands on one. The lines between the points are the wires themselves:
     // where one arrives at a bird from the left and another leaves it to the right, the
-    // two that most nearly carry on from each other are one wire, and a wire with nothing
-    // to carry on into runs from its last bird to the pole, keeping roughly its own
-    // direction. Every run sags a little. `sag` is 1 while the birds are out and 0 from
-    // sunset, when the lines between the points are the straight lines of the
-    // constellation; settle() eases it between the two when the mode changes.
+    // two that most nearly carry on from each other are one wire. A theme with data-pole
+    // strings the wires that start or end at it on to that pole, keeping roughly their
+    // own direction; every other wire stops at its last bird. Every run sags a little.
+    // `sag` is 1 while the birds are out and 0 from sunset, when the lines between the
+    // points are the straight lines of the constellation; settle() eases it between the
+    // two when the mode changes.
     var POLE_IN = 9;
     var SLOPE = 0.12;
     var sag = birdsOut() ? 1 : 0;
@@ -151,8 +152,7 @@
       return { x: dx / n, y: dy / n };
     }
     // Pairs off the wires arriving at a bird with the wires leaving it, the straightest
-    // continuation first. What's left over ends or starts at this bird and needs a run to
-    // a pole.
+    // continuation first. What's left over ends or starts at this bird.
     function chain(pt) {
       var a = pt.arriving.slice(), b = pt.leaving.slice();
       while (a.length && b.length) {
@@ -171,8 +171,9 @@
       pt.endsHere = a;
       pt.startsHere = b;
     }
-    // The run from a bird to a pole for the wires that end (or start) there: it carries
-    // on in their average direction, no steeper than SLOPE, and stays inside the field.
+    // The run from a theme's bird to its pole for the wires that end (or start) there: it
+    // carries on in their average direction, no steeper than SLOPE, and stays inside the
+    // field.
     function run(pt, segs, poleX, h) {
       if (!segs.length) return null;
       var s = 0;
@@ -206,11 +207,13 @@
       var top = [h, h];
       points.forEach(function (pt) {
         chain(pt);
-        var toLeft = run(pt, pt.startsHere, px[0], h), toRight = run(pt, pt.endsHere, px[1], h);
-        pt.left.setAttribute('d', toLeft ? toLeft.d : '');
-        pt.right.setAttribute('d', toRight ? toRight.d : '');
-        if (toLeft) top[0] = Math.min(top[0], toLeft.y);
-        if (toRight) top[1] = Math.min(top[1], toRight.y);
+        pt.onRun = [];
+        if (!pt.pole) return;
+        var side = pt.pole === 'left' ? 0 : 1;
+        pt.onRun = side ? pt.endsHere : pt.startsHere;
+        var r = run(pt, pt.onRun, px[side], h);
+        pt.run.setAttribute('d', r ? r.d : '');
+        if (r) top[side] = Math.min(top[side], r.y);
       });
       poles.forEach(function (el, i) {
         var x = px[i], y = Math.max(10, Math.round(top[i] - 26));
@@ -239,10 +242,9 @@
       themes.forEach(function (x) { x.classList.toggle('is-lit', on && (x === t || (!!p && themesOf(p).indexOf(x) >= 0))); });
       projects.forEach(function (x) { x.classList.toggle('is-lit', on && (x === p || (!!t && themesOf(x).indexOf(t) >= 0))); });
       lines.forEach(function (l) { l.lit = on && (l.theme === t || l.project === p); l.el.classList.toggle('is-lit', l.lit); });
-      // A lit wire lights all the way to the poles.
+      // A lit wire lights all the way to its pole.
       points.forEach(function (pt) {
-        pt.left.classList.toggle('is-lit', (pt.startsHere || []).some(function (l) { return l.lit; }));
-        pt.right.classList.toggle('is-lit', (pt.endsHere || []).some(function (l) { return l.lit; }));
+        if (pt.run) pt.run.classList.toggle('is-lit', (pt.onRun || []).some(function (l) { return l.lit; }));
       });
     }
     function describe(t) {
