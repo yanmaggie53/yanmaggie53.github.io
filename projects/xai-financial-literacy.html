@@ -40,7 +40,7 @@
           <li><a href="#process">Process</a></li>
           <li><a href="#findings">Findings</a></li>
           <li><a href="#outcome">Outcome</a></li>
-          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#reflection">Limitations and future work</a></li>
         </ol>
       </nav>
       <div data-daybar></div>
@@ -56,7 +56,7 @@
           <span class="label">Human–AI interaction</span>
         </div>
         <h1 class="cs-title cs-title--long">Framing Financial Feedback: <em>Narrative vs. Factual AI Explanation</em> in an Educational Simulation</h1>
-        <p class="cs-summary">The “What-If” Financial Decision-Making Simulation is a serious game that uses explainable AI to help college students build financial literacy. Players work through budgeting, saving, and borrowing scenarios, and after each choice a custom GPT-4 model, one per condition, explains what happened and why in either a narrative or a factual mode. It began as a group research project in MAS 366 Human–AI Interaction at Wellesley College in Fall 2025, and that version was accepted to ACM SIGDOC 2026. In Spring 2026 I continued the work with Professor Orit Shaer, my PI, as an independent study, taking it in a different direction.</p>
+        <p class="cs-summary">The “What-If” Financial Decision-Making Simulation is a serious game that uses explainable AI to teach college students financial literacy. After each budgeting, saving, or borrowing choice, a custom GPT-4 model explains what happened in a narrative or a factual mode. It began as a group project in MAS 366 in Fall 2025, was accepted to ACM SIGDOC 2026, and continued as my independent study with Professor Orit Shaer.</p>
       </header>
 
       <figure class="figure" style="margin-top:40px">
@@ -68,97 +68,97 @@
       </figure>
 
       <dl class="glance">
-        <div><dt class="label">My role</dt><dd>Designed, ran, and analyzed the study with my group, and first author on the SIGDOC extended abstract. In Spring 2026 I continued the work on my own as an independent study with Professor Shaer.</dd></div>
+        <div><dt class="label">My role</dt><dd>Designed, ran, and analyzed the study with my group, and first author on the SIGDOC extended abstract.</dd></div>
         <div><dt class="label">Timeline</dt><dd>Fall 2025 (class project) · Spring 2026 (independent study)</dd></div>
-        <div><dt class="label">Context</dt><dd>Group research project, MAS 366 Human–AI Interaction, Wellesley College. Continued as an independent study in the Human-Computer Interaction Lab.</dd></div>
+        <div><dt class="label">Context</dt><dd>Group research project, MAS 366 Human–AI Interaction, Wellesley College</dd></div>
         <div class="wide"><dt class="label">Team</dt><dd>Maggie Yan, Wendy Wang, and Emily Regan, advised by Prof. Orit Shaer with teaching fellow Becky Chen</dd></div>
         <div><dt class="label">Tools</dt><dd>Custom GPT-4 models (ChatGPT), Figma</dd></div>
         <div class="wide"><dt class="label">Methods</dt><dd>Two-condition quasi-experimental study, pre- and post-study knowledge quizzes, mid-study comprehension surveys, verbal debriefs, thematic analysis</dd></div>
-        <div><dt class="label">Participants</dt><dd>20 college students, randomly assigned to one of two conditions</dd></div>
+        <div><dt class="label">Participants</dt><dd>20 college students in two conditions</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
-        <span class="label">01 · Research question</span>
-        <h2>What were we trying to find out?</h2>
+        <span class="label">01</span>
+        <h2>Research question</h2>
         <blockquote class="question">
           How does narrative versus factual framing in AI-generated feedback affect how college students comprehend and internalize financial literacy concepts?
-          <cite>And does the form an explanation takes change how people feel about the content, separately from what they learn from it?</cite>
+          <cite>And does the form of an explanation change how people feel about the content, separately from what they learn?</cite>
         </blockquote>
       </section>
 
       <section class="cs-section" id="context">
-        <span class="label">02 · Context</span>
-        <h2>Why this mattered</h2>
+        <span class="label">02</span>
+        <h2>Context</h2>
         <div class="prose">
-          <p>Traditional financial literacy programs teach abstract concepts with one curriculum for everyone, so students who don’t already know much about money have a hard time connecting what they learn to everyday decisions like budgeting, saving, and whether to spend or invest.</p>
-          <p>Serious games can help by letting people try out consequences without any real-world risk, and AI can give immediate feedback on each choice. However, the form that feedback takes is a communication design decision in itself. The same outcome can be explained in a narrative way or as a set of numbers, and prior work on explainable AI shows that narrative framing can improve comprehension and trust. What hadn’t been studied was how those explanation styles work in a serious game for learners who aren’t experts.</p>
+          <p>Financial literacy programs usually teach abstract concepts with one curriculum for everyone, so students who don’t already know much about money struggle to connect them to everyday decisions.</p>
+          <p>Serious games let people try out consequences without real-world risk, and AI can give immediate feedback on each choice. However, how that feedback is phrased is a design decision in itself, and how narrative and factual styles work in a serious game for non-expert learners hadn’t been studied.</p>
         </div>
       </section>
 
       <section class="cs-section" id="methods">
-        <span class="label">03 · Methods</span>
-        <h2>How we approached it, and why</h2>
+        <span class="label">03</span>
+        <h2>Methods</h2>
         <div class="prose">
-          <p>To find out whether one explanation mode works better than another, we needed to compare them under controlled conditions, so we held everything constant except the explanation style. Both versions of the game deliver the same scenarios, the same consequences, and the same underlying financial principles, and only the surface language changes.</p>
+          <p>Both versions deliver the same scenarios, consequences, and financial principles, and only the language changes.</p>
         </div>
         <table class="methods" style="margin-top:24px">
-          <thead><tr><th scope="col">Method</th><th scope="col">Why this method</th><th scope="col">What it gave us</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it gave us</th></tr></thead>
           <tbody>
-            <tr><td>Two explanation conditions</td><td>We needed to isolate the explanation style. Factual feedback uses balances, interest calculations, and financial terms, and narrative feedback tells the same thing as a story in everyday language.</td><td>Two versions of the game that differ only in how feedback is phrased.</td></tr>
-            <tr><td>Custom GPT-4 models, finalized in advance</td><td>We needed both modes to say the same thing, so two custom GPT-4 models wrote the explanations from the same content and we locked every one of them before data collection, since live prompting would have changed what each participant saw.</td><td>Identical content within each condition, delivered through a high-fidelity, visual novel–style Figma prototype.</td></tr>
-            <tr><td>Pre- and post-study quizzes</td><td>We needed to track how well participants learned and retained the key financial principles.</td><td>Knowledge gains for each condition.</td></tr>
-            <tr><td>Mid-study comprehension surveys</td><td>We wanted to capture how participants understood the concepts while they were playing and not just afterward.</td><td>Open-ended responses for thematic analysis.</td></tr>
-            <tr><td>Verbal debrief</td><td>We asked whether the scenarios made sense, whether the concepts felt like common sense, and whether participants would have known them without being told.</td><td>The pattern that became our main finding.</td></tr>
+            <tr><td>Two explanation conditions</td><td>Factual feedback in balances, interest calculations, and financial terms, or the same thing told as a story.</td></tr>
+            <tr><td>Custom GPT-4 models, finalized in advance</td><td>Locked before data collection, so everyone in a condition saw identical text.</td></tr>
+            <tr><td>Pre- and post-study quizzes</td><td>Knowledge gains for each condition.</td></tr>
+            <tr><td>Mid-study comprehension surveys</td><td>How participants understood the concepts while playing.</td></tr>
+            <tr><td>Verbal debrief</td><td>Whether the concepts felt like common sense.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="cs-section" id="process">
-        <span class="label">04 · Process</span>
-        <h2>What I actually did</h2>
+        <span class="label">04</span>
+        <h2>Process</h2>
         <ol class="process">
           <li>
             <h3>Framing the question</h3>
             <span class="when">Fall 2025 · MAS 366</span>
-            <p>We grounded the project in communication design, which treats learners as active readers whose understanding depends on how information is framed, and in XAI research comparing narrative and feature-based explanations. <span class="todo">Your part in framing it.</span></p>
+            <p>We grounded the project in communication design, where understanding depends on how information is framed, and in XAI research comparing narrative and feature-based explanations. <span class="todo">Your part in framing it.</span></p>
           </li>
           <li>
             <h3>Building the simulation</h3>
             <span class="when">Fall 2025 · MAS 366</span>
-            <p>Players work through budgeting, saving, and borrowing scenarios across three levels. Two custom GPT-4 models, one per condition, generated the feedback, which we finalized and built into an interactive Figma prototype styled like a visual novel. <span class="todo">Which parts you built, and an idea you threw away.</span></p>
+            <p>Players work through budgeting, saving, and borrowing scenarios across three levels, with feedback from two custom GPT-4 models, one per condition, in a Figma prototype styled like a visual novel. <span class="todo">Which parts you built, and an idea you threw away.</span></p>
           </li>
           <li>
             <h3>Running the study</h3>
             <span class="when">Fall 2025 · MAS 366</span>
-            <p>Twenty college students were randomly assigned to the narrative or factual version. Each took a pre-study quiz, played through the levels with a mid-study comprehension survey, then took a post-study quiz and a short verbal debrief. <span class="todo">Your part in running and analyzing the sessions.</span></p>
+            <p>Twenty students were randomly assigned to the narrative or factual version. Each took a pre-study quiz, played the levels with a mid-study survey, then a post-study quiz and a short verbal debrief. <span class="todo">Your part in running and analyzing the sessions.</span></p>
           </li>
           <li>
             <h3>Taking it further as an independent study</h3>
             <span class="when">Spring 2026 · Human-Computer Interaction Lab</span>
-            <p>I planned to address the class version’s limitations, and Professor Shaer pushed me to rethink the question itself. Coming back with counterfactual explanations and measures of individual differences, like need for cognition and narrative transportation, changed the scope of what we were asking, from whether narrative explanations work better to what type of explanation suits which person. I also wanted a better testbed than a class project.</p>
+            <p>Professor Shaer pushed me to rethink the question, and counterfactual explanations and measures of individual differences, like need for cognition and narrative transportation, turned it from whether narrative explanations work better into which explanation suits which person.</p>
           </li>
         </ol>
         <figure class="figure figure--pair">
           <div class="media" style="aspect-ratio:611/381;background:#000"><img src="../assets/img/projects/xai-scenario.png" alt="Scenario 1 with two answer choices, A and B." loading="lazy"></div>
           <div class="media" style="aspect-ratio:611/381;background:#000"><img src="../assets/img/projects/xai-explanation.png" alt="The narrative explanation after choosing to compare prices: finding the textbook bundle for $120, less than a third of the campus store price." loading="lazy"></div>
-          <figcaption>Left: a scenario and its answer choices. Right: the feedback a player sees in the narrative condition after choosing to compare prices.</figcaption>
+          <figcaption>A scenario and its answer choices, and the narrative feedback after choosing to compare prices.</figcaption>
         </figure>
       </section>
 
       <section class="cs-section" id="findings">
-        <span class="label">05 · Findings</span>
-        <h2>What we learned</h2>
+        <span class="label">05</span>
+        <h2>Findings</h2>
         <ul class="findings">
-          <li><h3>The narrative group more often called the concepts common sense</h3><p>In the debrief, participants in the factual condition were less likely to describe the financial concepts as “common sense,” so feedback given as balances and interest calculations may make the same concept feel less like something you already knew, even the first time you see it.</p></li>
-          <li><h3>Phrasing changed how the concepts felt rather than what people learned</h3><p>Both conditions got identical information, so the way the feedback was phrased is the most likely reason for the difference. We think it changes what people count as new knowledge and what they feel they already knew.</p></li>
-          <li><h3>Delayed gratification came up everywhere</h3><p>Across both conditions, the mid-study surveys brought up budgeting and prioritization, debt avoidance, and how interest rates work, and delayed gratification came up at all three levels, so the structure of the simulation got people reflecting whichever mode they were in.</p></li>
-          <li><h3>We found no significant difference in what the two groups learned</h3><p>Quiz scores didn’t differ significantly between the two conditions. With twenty participants from one selective college, a lot of them may have already known the material, so a ceiling effect could have hidden a short-term difference.</p></li>
+          <li><h3>The narrative group more often called the concepts common sense</h3><p>Participants in the factual condition were less likely to call the concepts “common sense,” so feedback given as balances and interest calculations may make the same concept feel less familiar.</p></li>
+          <li><h3>Phrasing changed how the concepts felt rather than what people learned</h3><p>Both conditions got identical information, so the phrasing is the most likely reason for the difference, and we think it changes what people count as new knowledge.</p></li>
+          <li><h3>Delayed gratification came up in both conditions</h3><p>The mid-study surveys brought up budgeting, debt avoidance, and interest rates, so the structure of the simulation got people reflecting whichever mode they were in.</p></li>
+          <li><h3>Quiz scores didn’t differ significantly between the groups</h3><p>With twenty participants from one selective college, many may already have known the material, so a ceiling effect could have hidden a difference.</p></li>
         </ul>
       </section>
 
       <section class="cs-section" id="outcome">
-        <span class="label">06 · Outcome</span>
-        <h2>What came out of it</h2>
+        <span class="label">06</span>
+        <h2>Outcome</h2>
         <div class="paper-cite">
           <span class="label">Extended abstract · ACM SIGDOC 2026, Student Research Competition</span>
           <p class="paper-cite__title">Framing Financial Feedback: Narrative vs. Factual AI Explanation in an Educational Simulation</p>
@@ -172,12 +172,11 @@
       </section>
 
       <section class="cs-section" id="reflection">
-        <span class="label">07 · Reflection</span>
-        <h2>What worked, what didn’t, what’s next</h2>
+        <span class="label">07</span>
+        <h2>Limitations and future work</h2>
         <div class="reflect">
-          <div><h3>What worked</h3><p>Using play as a place to watch how people reason with explanations, and holding everything constant except the explanation style, so the only difference between the two versions was how the feedback was phrased.</p></div>
-          <div><h3>Limitations</h3><p>We only had a small sample (N = 20), all from a single private liberal arts college, where students may already have more exposure to personal finance, which could produce a ceiling effect.</p></div>
-          <div><h3>What’s next</h3><p>The independent study is where the question went next. What’s still next from the class version is expanding the simulation into a web app with a live financial dashboard, a conversational AI advisor, and a what-if toggle, recruiting more broadly, and testing retention after a week.</p></div>
+          <div><h3>Limitations</h3><p>A small sample (N = 20) from a single private liberal arts college, where students may already have more exposure to personal finance.</p></div>
+          <div><h3>Future work</h3><p>The independent study is where the question went next. What’s still next from the class version is a web app with a live dashboard, a conversational AI advisor, and a what-if toggle, broader recruiting, and a retention test after a week.</p></div>
         </div>
       </section>
 

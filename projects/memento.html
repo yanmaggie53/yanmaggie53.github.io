@@ -34,13 +34,12 @@
       <nav class="toc" aria-label="On this page">
         <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#question">Design question</a></li>
+          <li><a href="#question">Question</a></li>
           <li><a href="#context">Context</a></li>
-          <li><a href="#methods">Methods</a></li>
+          <li><a href="#methods">Approach</a></li>
           <li><a href="#process">Process</a></li>
-          <li><a href="#findings">Findings</a></li>
           <li><a href="#outcome">Outcome</a></li>
-          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#findings">Takeaways</a></li>
         </ol>
       </nav>
       <div data-daybar></div>
@@ -56,7 +55,7 @@
           <span class="label">Biosignals · physical computing</span>
         </div>
         <h1 class="cs-title">MEmento: <em>hear what you carry</em></h1>
-        <p class="cs-summary">MEmento is a hand-cranked music box that turns two physiological signals, galvanic skin response and heart rate, into a short musical composition. You turn the handle and it plays, and when you stop turning it pauses. My team and I built it in forty-eight hours at the HARD MODE Hardware × AI Hackathon at the MIT Media Lab, and the question we kept asking was whether the data your body gives off could become something you sit down and listen to rather than another dashboard to check.</p>
+        <p class="cs-summary">MEmento is a hand-cranked music box that turns two physiological signals, galvanic skin response and heart rate, into a short musical composition. My team and I built it in forty-eight hours at the HARD MODE Hardware × AI Hackathon at the MIT Media Lab, to try out whether the data your body gives off could become something you listen to rather than another dashboard to check.</p>
       </header>
 
       <div class="media cs-hero">
@@ -71,67 +70,66 @@
         <div class="wide"><dt class="label">Methods</dt><dd>Biosignal preprocessing and feature extraction, LSTM encoder–decoder representation learning, rule-based MIDI composition, 3D-printed physical prototyping</dd></div>
         <div><dt class="label">Devpost</dt><dd><a href="https://devpost.com/software/memento-mlqs2o" target="_blank" rel="noopener">Project submission &#8599;</a></dd></div>
         <div><dt class="label">Tools</dt><dd>Arduino, GSR and heart rate sensors, Python, Jupyter, MIDI generation and audio synthesis, PLA 3D printing</dd></div>
-        <div><dt class="label">Input and output</dt><dd>Input: galvanic skin response (GSR) and heart rate (HR). Output: a roughly 30-second piece generated as MIDI and synthesized to audio.</dd></div>
+        <div><dt class="label">Input and output</dt><dd>Input: galvanic skin response (GSR) and heart rate (HR). Output: a roughly 30-second piece as MIDI, synthesized to audio.</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
-        <span class="label">01 · Design question</span>
-        <h2>What were we trying to find out?</h2>
+        <span class="label">01</span>
+        <h2>Question</h2>
         <blockquote class="question">
           Can a physical object turn someone’s heart rate and skin response into a short piece of music they’d actually want to listen to and think about, rather than another number to optimize?
-          <cite>The hackathon brief asked for hardware and AI together, and we used it to try out whether personal data could be made for reflecting and connecting instead of for productivity.</cite>
+          <cite>The hackathon brief asked for hardware and AI together.</cite>
         </blockquote>
       </section>
 
       <section class="cs-section" id="context">
-        <span class="label">02 · Context</span>
-        <h2>Why this mattered</h2>
+        <span class="label">02</span>
+        <h2>Context</h2>
         <div class="prose">
-          <p>We’re surrounded by data and by systems designed to optimize us. Wearables and dashboards count steps, score sleep, and chart heart rate, but far fewer tools help us slow down, reflect, or connect with ourselves and with other people through that same data.</p>
-          <p>Galvanic skin response and heart rate are both linked to emotional arousal, which made them a natural pair for this, since they carry something about how a stretch of time felt and not just what the body was doing. MEmento takes those two signals and gives them back as a short piece of music you have to physically crank to hear. The tagline we landed on was “hear what you carry.”</p>
+          <p>Wearables and dashboards count steps, score sleep, and chart heart rate, but far fewer tools help us slow down or reflect through that same data. Galvanic skin response and heart rate are both linked to emotional arousal, so they carry something about how a stretch of time felt, and MEmento gives them back as a short piece of music you have to crank to hear. The tagline we landed on was “hear what you carry.”</p>
         </div>
       </section>
 
       <section class="cs-section" id="methods">
-        <span class="label">03 · Methods</span>
-        <h2>How we approached it, and why</h2>
+        <span class="label">03</span>
+        <h2>Approach</h2>
         <div class="prose">
-          <p>The build was an end-to-end pipeline, with biosignals coming in, features coming out, a learned representation of how each signal moved over time, and finally a composition engine that turns those representations into notes. We treated physiology as a sequence over time rather than a set of independent readings, which is why the sequence model sits at the center of the pipeline.</p>
+          <p>The build was an end-to-end pipeline, from biosignals to features to a learned representation of how each signal moved over time to a composition engine that turns those representations into notes. We treated physiology as a sequence rather than independent readings, which is why the sequence model sits at the center.</p>
         </div>
         <table class="methods" style="margin-top:24px">
-          <thead><tr><th scope="col">Method</th><th scope="col">Why this method</th><th scope="col">What it gave us</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it gave us</th></tr></thead>
           <tbody>
-            <tr><td>Biosensing and preprocessing</td><td>Raw GSR and HR live on different scales and are noisy. Cleaning and normalizing both to a 0–1 range made them comparable, and a sliding window (20 samples) let small changes register without swamping the signal.</td><td>A sequence of 4D feature vectors over time (mean, standard deviation, slope, and peaks).</td></tr>
-            <tr><td>LSTM encoder–decoder</td><td>We wanted a representation of how each signal moved over time (stability versus variability) rather than a snapshot. Training the decoder to reconstruct the signal forced the encoder to learn a latent vector that actually meant something.</td><td>Two trained models, one per signal, and latent values we could use as musical control signals, with GSR shaping the melody and HR shaping the tempo and rhythm.</td></tr>
-            <tr><td>Rule-based MIDI composition</td><td>Physiology had to modulate the music without breaking it. Pitch steps stay within a C-major scale for smoothness while the body shapes pitch, velocity, and timing on top of that structure.</td><td>A roughly 30-second timeline of about 128 notes in phrases, with two instruments chosen automatically from the full MIDI set based on combined physiological state, written to MIDI tracks and synthesized to audio.</td></tr>
-            <tr><td>3D-printed physical prototyping</td><td>We wanted one obvious thing to do with it, and almost everyone already knows what a hand crank does. You turn it to play and stop turning to pause.</td><td>A PLA-printed music box housing the electronics, speaker, and a hand-cranked mechanism.</td></tr>
+            <tr><td>Biosensing and preprocessing</td><td>GSR and HR cleaned, normalized to a 0–1 range, and read through a 20-sample sliding window, giving 4D feature vectors (mean, standard deviation, slope, and peaks).</td></tr>
+            <tr><td>LSTM encoder–decoder</td><td>One model per signal, trained to reconstruct its input so the encoder learned how the signal moved over time. GSR shapes the melody and HR shapes the tempo and rhythm.</td></tr>
+            <tr><td>Rule-based MIDI composition</td><td>About 128 notes in phrases over roughly 30 seconds, with pitch steps inside a C-major scale and two instruments chosen from the full MIDI set by combined physiological state, written to MIDI and synthesized to audio.</td></tr>
+            <tr><td>3D-printed physical prototyping</td><td>A PLA music box housing the electronics, speaker, and a hand crank.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="cs-section" id="process">
-        <span class="label">04 · Process</span>
-        <h2>What we actually did</h2>
+        <span class="label">04</span>
+        <h2>Process</h2>
         <ol class="process">
           <li>
             <h3>Sensing the body</h3>
             <span class="when">Signal capture and cleaning</span>
-            <p>We wired GSR and heart rate sensors to an Arduino and read both signals from the wrist and fingers. The first thing we had to do wasn’t exactly exciting. We cleaned the two streams, normalized them so they could be compared, and synced them so that a small change in the body could shape the music without breaking it.</p>
+            <p>We wired GSR and heart rate sensors to an Arduino, read both signals from the wrist and fingers, then cleaned, normalized, and synced the two streams so that a small change in the body could shape the music without breaking it.</p>
           </li>
           <li>
             <h3>Learning the shape of a signal</h3>
             <span class="when">Feature extraction and the LSTM</span>
-            <p>A sliding window turned each stream into features (mean, standard deviation, slope, peaks). We then trained two LSTM encoder–decoders, one for GSR and one for heart rate, so each encoder compressed its feature sequence into a latent vector that captured the signal’s dynamics. Reconstruction error was the training signal, and the latent values became our musical controls.</p>
+            <p>A sliding window turned each stream into features, and two LSTM encoder–decoders, one for GSR and one for heart rate, compressed each feature sequence into a latent vector that captured the signal’s dynamics and became our musical controls.</p>
           </li>
           <li>
             <h3>Turning features into notes</h3>
             <span class="when">Composition engine</span>
-            <p>The generator picks two instruments from the full MIDI set (0–127) based on the combined physiological state, then builds a timeline of phrases. GSR shapes the melody, and heart rate shapes how long each note lasts and how dense the rhythm is. Keeping pitch steps inside a C-major scale was the decision that made the output listenable rather than a noisy sonification.</p>
+            <p>The generator picks two instruments based on the combined physiological state, then builds a timeline of phrases, with GSR shaping the melody and heart rate shaping how long each note lasts and how dense the rhythm is. Keeping pitch steps inside a C-major scale was the decision that made the output listenable rather than a noisy sonification.</p>
           </li>
           <li>
             <h3>Building the box</h3>
             <span class="when">Physical form</span>
-            <p>We designed and printed a PLA enclosure with a speaker on top, a crank on the side, and a warm light inside, and connected the crank so that turning plays the piece and stopping pauses it. We kept the form plain on purpose. It’s a small object you hold and turn, and there’s nothing on it that looks like a dashboard.</p>
+            <p>We printed a PLA enclosure with a speaker on top, a crank on the side, and a warm light inside, and wired the crank so that turning plays the piece and stopping pauses it. We kept the form plain on purpose, so nothing on it looks like a dashboard.</p>
           </li>
         </ol>
         <figure class="figure figure--pair">
@@ -141,22 +139,11 @@
         </figure>
       </section>
 
-      <section class="cs-section" id="findings">
-        <span class="label">05 · Findings</span>
-        <h2>What we learned</h2>
-        <ul class="findings">
-          <li><h3>The translation layer mattered more than the sensors or the model</h3><p>Preprocessing, feature design, and the musical mapping are what decide whether the output feels like <em>you</em> or just like data. We think the sensors and the model mattered less to the experience than the decisions we made in between them.</p></li>
-          <li><h3>Physiology made more sense as a sequence than as single readings</h3><p>LSTMs work best when a signal is handled as a sequence rather than as independent moments, and how stable or variable a signal was over a window told us more than any single reading did.</p></li>
-          <li><h3>A fixed scale kept the variation from sounding like noise</h3><p>Keeping pitch inside a scale while letting physiology change the velocity, timing, and density gave the music enough structure to sound intentional and enough variation to sound like it came from a person.</p></li>
-          <li><h3>Our mapping is one of many</h3><p>There are a lot of reasonable ways to translate bodily signals into musical ones, and ours produced inconsistent outputs at times. We’d need to ground the mapping in an actual musical framework before we could say it was more than a first guess.</p></li>
-        </ul>
-      </section>
-
       <section class="cs-section" id="outcome">
-        <span class="label">06 · Outcome</span>
-        <h2>What came out of it</h2>
+        <span class="label">05</span>
+        <h2>Outcome</h2>
         <div class="prose">
-          <p>By the end of the weekend we had a full working pipeline, from biosignals to features to LSTM latent representations to MIDI composition to audio, housed in a hand-cranked box with one obvious thing to do with it. The idea is that your own data could be something you think about and share with someone else rather than something you optimize. The full write-up, build list, and gallery are on <a href="https://devpost.com/software/memento-mlqs2o" target="_blank" rel="noopener">our Devpost submission &#8599;</a>.</p>
+          <p>By the end of the weekend we had a full working pipeline, from biosignals to features to LSTM latent representations to MIDI composition to audio, housed in a hand-cranked box. We only had forty-eight hours and only tested the sensors on ourselves, so the next step would be wearable data, a richer composition engine, and a way for people to exchange their pieces of music. The full write-up, build list, and gallery are on <a href="https://devpost.com/software/memento-mlqs2o" target="_blank" rel="noopener">our Devpost submission &#8599;</a>.</p>
         </div>
         <figure class="figure" style="margin-top:28px">
           <div class="media" style="aspect-ratio:16/9">
@@ -170,14 +157,14 @@
         </figure>
       </section>
 
-      <section class="cs-section" id="reflection">
-        <span class="label">07 · Reflection</span>
-        <h2>What worked, what didn’t, what’s next</h2>
-        <div class="reflect">
-          <div><h3>What worked</h3><p>Committing early to one gesture, crank to play and stop to pause, kept the hardware small enough to finish in time and gave the object a clear identity. Building the pipeline end to end, even roughly, meant we could actually hear the result and tune the mapping by ear.</p></div>
-          <div><h3>Limitations</h3><p>We only had forty-eight hours, the sensors were only tested on ourselves, and the composition engine was tuned by listening to it rather than through any kind of study. The outputs weren’t always consistent, and we don’t have any evidence yet about whether people can tell the music came from them.</p></div>
-          <div><h3>What I’d study next</h3><p>The next step would be to connect it to data from wearables, build a richer composition engine with stronger mappings between the latent features and the musical structure, possibly drawing on Terry Riley’s phrase-based framework, refine the physical form and how you hold and turn it, and try out sharing, where people exchange their pieces of music with each other.</p></div>
-        </div>
+      <section class="cs-section" id="findings">
+        <span class="label">06</span>
+        <h2>Takeaways</h2>
+        <ul class="findings">
+          <li><h3>The translation layer mattered more than the sensors or the model</h3><p>Preprocessing, feature design, and the musical mapping decide whether the output feels like <em>you</em> or just like data, and we think those decisions mattered more than the sensors or the model did.</p></li>
+          <li><h3>A fixed scale kept the variation from sounding like noise</h3><p>Keeping pitch inside a scale while physiology changed the velocity, timing, and density gave the music enough structure to sound intentional and enough variation to sound like it came from a person.</p></li>
+          <li><h3>Our mapping is one of many</h3><p>There are many reasonable ways to translate bodily signals into musical ones, and ours produced inconsistent outputs at times, so we’d need to ground it in an actual musical framework before calling it more than a first guess.</p></li>
+        </ul>
       </section>
 
       <a class="next-project" href="../#practice">

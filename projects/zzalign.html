@@ -48,7 +48,7 @@
           <li><a href="#process">Process</a></li>
           <li><a href="#findings">Findings</a></li>
           <li><a href="#outcome">Outcome</a></li>
-          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#reflection">Limitations and future work</a></li>
         </ol>
       </nav>
       <div data-daybar></div>
@@ -63,7 +63,7 @@
           <span class="label">Data visualization</span>
         </div>
         <h1 class="cs-title cs-title--long"><em>Patient Dashboards</em> for a 3D Printed Sleep Apnea Mouthguard</h1>
-        <p class="cs-summary">ZzAlign is a 3D printed mouthguard for obstructive sleep apnea being developed in the Roche Lab at MIT, and I joined the project in fall 2025 as an undergraduate research assistant. My main piece has been the patient dashboards, a Plotly Dash interface that brings each trial participant’s sleep study data, device data, and survey responses together night by night, along with the scripts that turn the raw exports into something the dashboard can read. Along the way I also made a short 3D animation in Blender that explains how the device works, helped make the mouthguards themselves, and ran the recruitment campaign for the clinical study.</p>
+        <p class="cs-summary">ZzAlign is a 3D printed mouthguard for obstructive sleep apnea being developed in the Roche Lab at MIT, which I joined in fall 2025 as an undergraduate research assistant. My main piece has been the patient dashboards, a Plotly Dash interface that brings each trial participant’s sleep, device, and survey data together night by night, and the scripts that feed it. I also made a Blender animation of the device, helped make the mouthguards, and ran recruitment.</p>
       </header>
 
       <div class="media cs-hero">
@@ -71,125 +71,125 @@
       </div>
 
       <dl class="glance">
-        <div><dt class="label">My role</dt><dd>Undergraduate research assistant. I proposed and built the dashboards and the data pipeline behind them, made the explainer animation, processed dental scans into personalized mouthguard designs, cast a silicone tongue for the benchtop model, and ran the recruitment campaign.</dd></div>
+        <div><dt class="label">My role</dt><dd>Undergraduate research assistant. I proposed and built the dashboards and the pipeline behind them, made the explainer animation, helped make the mouthguards and the benchtop model, and ran recruitment.</dd></div>
         <div><dt class="label">Timeline</dt><dd>August 2025 to present</dd></div>
         <div><dt class="label">Lab</dt><dd>Roche Lab, Institute for Medical Engineering &amp; Science (IMES), MIT</dd></div>
-        <div><dt class="label">With</dt><dd>The lab’s working group for the sleep apnea study, who critiqued each prototype at the weekly meeting</dd></div>
-        <div class="wide"><dt class="label">Methods</dt><dd>A data audit of the three data sources, layout brainstorming and sketching, two prototype specs at different levels of detail, weekly critique with the working group across four prototypes, signal processing scripting, and 3D animation</dd></div>
-        <div class="wide"><dt class="label">Data</dt><dd>One participant’s three trial nights so far. Nox T3 home sleep recordings scored in Noxturnal, which give a respiratory report and a multi-channel EDF signal file for each night, pressure logs from the suction pump, and pre- and post-trial survey responses</dd></div>
+        <div><dt class="label">With</dt><dd>The lab’s sleep apnea working group, who critiqued each prototype at the weekly meeting</dd></div>
+        <div class="wide"><dt class="label">Methods</dt><dd>A data audit of the three sources, sketching, two prototype specs, weekly critique with the working group across four prototypes, signal processing scripts, and 3D animation</dd></div>
+        <div class="wide"><dt class="label">Data</dt><dd>One participant’s three trial nights so far. Nox T3 home sleep recordings scored in Noxturnal, suction pump pressure logs, and pre- and post-trial surveys</dd></div>
         <div><dt class="label">Tools</dt><dd>Plotly Dash, Python (pandas, MNE, SciPy, pdfplumber, watchdog), Blender, Autodesk Fusion, Shapr3D</dd></div>
         <div><dt class="label">Code</dt><dd><a href="https://github.com/yanmaggie53/zzAlign-patient-dashboard">zzAlign-patient-dashboard &#8599;</a><br><a href="https://github.com/yanmaggie53/zzAlign-signal-scripting">zzAlign-signal-scripting &#8599;</a></dd></div>
         <div><dt class="label">Dashboard</dt><dd><a href="../zzalign-dashboard/">View a snapshot of the dashboard &#8599;</a>, prototype 4 with the first participant’s nights. The live app runs locally from the repo.</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
-        <span class="label">01 · Research question</span>
-        <h2>What were we trying to find out?</h2>
+        <span class="label">01</span>
+        <h2>Research question</h2>
         <blockquote class="question">
           How can a small research team see a participant’s sleep, device, and survey data for each trial night in one place, so that whether the device made a difference is visible at a glance and the raw signals are still one click away?
-          <cite>The second half of the question came from the working group, who wanted numbers first and graphs on demand.</cite>
+          <cite>The second half came from the working group, who wanted numbers first and graphs on demand.</cite>
         </blockquote>
       </section>
 
       <section class="cs-section" id="context">
-        <span class="label">02 · Context</span>
-        <h2>Why this mattered</h2>
+        <span class="label">02</span>
+        <h2>Context</h2>
         <div class="prose">
-          <p>Obstructive sleep apnea is what happens when the airway collapses during sleep, usually because the tongue and soft palate fall back, and the standard treatment is a CPAP machine that many people find hard to keep using. ZzAlign takes a different approach. It’s a custom 3D printed mouthguard with a cup that holds the tongue forward using gentle suction from a small pump, so the airway stays open through the night. The lab is testing it in a clinical study where each participant sleeps with a home sleep monitor for three nights, a baseline night with no device, a night on CPAP, and a night with the mouthguard, so every comparison that matters is a comparison between nights.</p>
-          <p>Each of those nights produces data in three places that don’t talk to each other. The Nox T3 recording is scored in Noxturnal, which gives a respiratory report as a PDF and the raw signals as an EDF file that runs over half a gigabyte per night. The suction pump writes its own pressure log as a MATLAB file. The surveys live in a form. When I joined in September 2025, looking at a participant meant opening all of those side by side, and my first deliverable was to get familiar with the three bins of data and figure out how to put them together.</p>
-          <p>The people who need the view are the researchers running the trial, who want to know after each participant whether the device made a difference and where to look when a number seems off, and eventually the clinicians who will read these reports. The brief from the working group was blunt and useful. The goal is to show that our device makes a difference, or that it doesn’t.</p>
+          <p>Obstructive sleep apnea is what happens when the airway collapses during sleep, usually because the tongue and soft palate fall back, and the standard treatment is a CPAP machine that many people find hard to keep using. ZzAlign is a custom 3D printed mouthguard with a cup that holds the tongue forward with gentle suction from a small pump. The lab is testing it in a clinical study where each participant sleeps with a home sleep monitor for three nights, a baseline night, a CPAP night, and a mouthguard night, so every comparison that matters is between nights.</p>
+          <p>Each night produces data in three places that don’t talk to each other. Noxturnal scores the Nox T3 recording into a respiratory report PDF and an EDF file of raw signals over half a gigabyte per night, the suction pump writes a pressure log as a MATLAB file, and the surveys live in a form. When I joined in September 2025, looking at a participant meant opening all of those side by side.</p>
+          <p>The brief from the working group was blunt and useful, which was to show that our device makes a difference, or that it doesn’t.</p>
         </div>
       </section>
 
       <section class="cs-section" id="methods">
-        <span class="label">03 · Methods</span>
-        <h2>How I approached it, and why</h2>
+        <span class="label">03</span>
+        <h2>Methods</h2>
         <div class="prose">
-          <p>I treated this as a design problem more than a data problem, because the hard part turned out to be agreeing on what mattered. I sketched a few shapes for the view, wrote two prototype specs at different levels of detail, and brought a new version to the working group’s weekly meeting, then let the critique decide the next one. Four prototypes later, the data pipeline had become most of the work, so the second half of the project was mostly scripting.</p>
+          <p>I treated this as a design problem more than a data problem, because the hard part turned out to be agreeing on what mattered. I brought a new version to the working group’s weekly meeting and let the critique decide the next one, and four prototypes later the data pipeline had become most of the work.</p>
         </div>
         <table class="methods" style="margin-top:24px">
-          <thead><tr><th scope="col">Method</th><th scope="col">Why this method</th><th scope="col">What it gave me</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it gave me</th></tr></thead>
           <tbody>
-            <tr><td>Data audit</td><td>To learn what each source measured, at what rate, and where the three could be joined.</td><td>A short list of the fields that matter per night, like AHI, ODI, total sleep time, supine percentage, and awakenings on the sleep side, and latch percentage, delatching episodes, and suction pressures on the device side.</td></tr>
-            <tr><td>Brainstorming and sketching</td><td>To look at more than one shape for the view before committing. I considered a master patient table, radar charts, heatmaps, and before-and-after bars alongside a per-participant dashboard.</td><td>The per-participant dashboard, with a timeline, a survey panel, and summary metrics, and the decision to build it in Plotly Dash for the hover tooltips and dropdowns.</td></tr>
-            <tr><td>Two prototype specs</td><td>To give the working group a complex version and a simple version to react to, rather than a single take-it-or-leave-it design.</td><td>A clear answer on which fields to keep and which to cut, and the first round of critique.</td></tr>
-            <tr><td>Weekly working-group critique</td><td>The researchers who would use the dashboard were in the room every week, so each prototype could be checked against how they actually read a sleep study.</td><td>Nights as columns instead of time series, a baseline in the summary cards, and numbers first with the raw data on demand.</td></tr>
-            <tr><td>Signal processing scripts</td><td>The Noxturnal and pump exports can’t be read by the dashboard as they are, and the conversion needed to happen without me every time a new night came in.</td><td>A pipeline that turns each export into a CSV and copies it into the dashboard’s data folder automatically.</td></tr>
-            <tr><td>3D animation</td><td>The device is hard to explain in words, and the lab needed something for research presentations and investor pitches.</td><td>A 45-second explainer in three phases.</td></tr>
+            <tr><td>Data audit</td><td>The fields that matter per night, like AHI, ODI, and total sleep time on the sleep side, and latch percentage and suction pressures on the device side.</td></tr>
+            <tr><td>Sketching</td><td>A per-participant dashboard with a timeline, a survey panel, and summary metrics, built in Plotly Dash for the hover tooltips and dropdowns.</td></tr>
+            <tr><td>Two prototype specs</td><td>A complex and a simple version for the working group to react to, and a clear answer on which fields to keep and which to cut.</td></tr>
+            <tr><td>Weekly working-group critique</td><td>Nights as columns, a baseline in the summary cards, and numbers first with the raw data on demand.</td></tr>
+            <tr><td>Signal processing scripts</td><td>A pipeline that turns each export into a CSV and copies it into the dashboard’s data folder without me.</td></tr>
+            <tr><td>3D animation</td><td>A 45-second explainer in three phases for the lab’s presentations and pitches.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="cs-section" id="process">
-        <span class="label">04 · Process</span>
-        <h2>What I actually did</h2>
+        <span class="label">04</span>
+        <h2>Process</h2>
         <ol class="process">
           <li>
             <h3>Learning the three bins of data</h3>
             <span class="when">September 2025</span>
-            <p>I started with a demo of the Nox system, the human-subjects trainings, and a lot of reading. Three sources came out of it. The sleep sensors, which are the belts, the nasal cannula, and the oximeter on the Nox T3, give the respiratory and oxygen numbers. The suction pump gives pressure, stability, and how long the device stayed latched. The pre- and post-trial surveys give the participant’s own account. My first idea was a master patient table, one row per participant, with the identifiers, the quantitative metrics, and the survey answers as column groups, and I wrote down wearables as a possible fourth bin for later.</p>
+            <p>I started with a demo of the Nox system and the human-subjects trainings. The Nox T3 sensors give the respiratory and oxygen numbers, the suction pump gives pressure, stability, and how long the device stayed latched, and the surveys give the participant’s own account. My first idea was a master patient table with one row per participant, and I wrote down wearables as a possible fourth bin for later.</p>
           </li>
           <li>
             <h3>Sketching the view and picking a tool</h3>
             <span class="when">September 2025</span>
-            <p>I weighed a few shapes for the view, a per-participant dashboard with synchronized signals, radar charts for a profile at a glance, heatmaps for comparing across participants, and paired before-and-after bars. The dashboard won because the study is small and the questions are about one participant at a time. I compared Plotly Dash, Streamlit, R Shiny, and BI tools, and chose Dash because the interactivity was the point. My layout sketch had a timeline on top, a survey panel on the side, and summary metrics along the bottom, and one idea I liked was to put the survey answers inside the hover tooltips so a drop in oxygen could be read next to what the participant said about that night.</p>
+            <p>The dashboard won over radar charts, heatmaps, and before-and-after bars because the study is small and the questions are about one participant at a time, and I chose Plotly Dash over Streamlit, R Shiny, and BI tools because the interactivity was the point. One idea I liked was to put the survey answers inside the hover tooltips, so a drop in oxygen could be read next to what the participant said.</p>
           </li>
           <li>
             <h3>Two specs and the first critique</h3>
             <span class="when">Late September 2025</span>
-            <p>I wrote a complex spec and a simple one. The complex version broke each night down into AHI, desaturation episodes, total sleep time, the 3 percent and 4 percent scoring criteria, supine percentage, and awakenings, with delatching episodes, latch percentage, and the suction pressures for the bulb and the cup on the device side. The simple one kept AHI, sleep time, delatching, latch percentage, and a place for quotes. The working group’s feedback changed the structure. The night-by-night view shouldn’t be a time series, because AHI is one number per night. Nights should be columns, with the baseline first. The baseline AHI belonged in the summary cards at the top, not only in the table. And one researcher suggested showing just numbers, no graphs, as long as clicking a number opened the raw data behind it.</p>
+            <p>I wrote a complex spec that broke each night into every sleep and device metric we had, and a simple one that kept AHI, sleep time, delatching, latch percentage, and a place for quotes. The working group’s feedback changed the structure. Nights should be columns with the baseline first, since AHI is one number per night, the baseline AHI belonged in the summary cards, and one researcher suggested showing just numbers, no graphs, as long as clicking a number opened the raw data behind it.</p>
           </li>
           <li>
             <h3>First real data</h3>
             <span class="when">October to November 2025</span>
-            <p>By the end of October I had the first participant’s three nights on the dashboard, with the sleep numbers parsed out of the Noxturnal respiratory reports. Only the sleep side was correct at that point, and the survey panel ran on sample text. The signals came next. I used an EDF reader to pull six channels out of each night, nasal pressure, oxygen saturation, activity, position angle, audio volume, and respiratory inductance flow, and resampled them to ten samples per second. For apnea events I used a simple rule, a stretch of at least ten seconds where the airflow envelope stays below twenty percent of its baseline. The timeline got two views, thirty-second windows that step through the night the way a sleep study is scored, and a downsampled full-night view in hours.</p>
+            <p>By the end of October the first participant’s three nights were on the dashboard, with the sleep numbers parsed out of the Noxturnal reports. Then I pulled six channels out of each night’s EDF, nasal pressure, oxygen saturation, activity, position angle, audio volume, and respiratory inductance flow, resampled to ten samples per second. For apnea events I used a simple rule, at least ten seconds with the airflow envelope below twenty percent of its baseline, and the timeline got two views, thirty-second windows and a downsampled full night in hours.</p>
           </li>
           <li>
             <h3>Turning the workflow into scripts</h3>
             <span class="when">November 2025 to March 2026</span>
-            <p>The manual version of the workflow was to open each night’s report in Noxturnal, export it, convert it, and copy the result into the right place, and it wasn’t going to survive more participants. So the second repository is the pipeline. One script streams the EDF in thirty-second blocks, since the files are too big to load whole, and writes the six signals to a CSV. One reads the respiratory report PDF and pulls out the eight numbers the table needs. One decodes the pump’s MATLAB log, which took an archive folder of attempts because the frame format wasn’t documented. A watcher script sits on all three output folders and copies any new CSV into the dashboard’s data directory as soon as it appears.</p>
+            <p>The manual workflow of exporting, converting, and copying each night by hand wasn’t going to survive more participants, so the second repository is the pipeline. One script streams the EDF in thirty-second blocks and writes the six signals to a CSV, one pulls the eight numbers the table needs out of the report PDF, and one decodes the pump’s MATLAB log. A watcher copies any new CSV into the dashboard’s data directory.</p>
           </li>
           <li>
             <h3>The animation, in parallel</h3>
             <span class="when">October to November 2025</span>
-            <p>While the dashboard was in critique I built the explainer in Blender. I modeled and animated the soft palate on an anatomical head, made the apnea clip first, then reversed it so it starts with the airway closed and ends with it open, and added the guard and the cup. The working group’s notes shaped it from there. A labmate drew a three-panel storyboard, normal breathing, obstruction, and the device, and asked for the tongue to sit further into the cup, for nasal breathing only in the device clip, and for the soft palate to be a different color so you can actually see it. I rendered the clips, cut them together in three phases with captions and labels for the anatomy, and it’s now used in the lab’s presentations and pitches.</p>
+            <p>I built the explainer in Blender. I modeled and animated the soft palate on an anatomical head, made the apnea clip first, then reversed it so the airway ends open, and added the guard and the cup. A labmate’s storyboard asked for the tongue to sit further into the cup, nasal breathing only in the device clip, and a different color for the soft palate, and I cut the clips together in three phases with captions.</p>
           </li>
         </ol>
         <figure class="figure figure--pair">
           <div class="media" style="aspect-ratio:16/10"><img src="../assets/img/projects/zzalign-dash-n008-oct29.jpg" alt="The late-October version of the dashboard, with the summary cards showing Night 1 values and placeholder suction numbers, and the Sleep Data table with the first participant’s three nights" loading="lazy" style="object-fit:contain;background:#fff"></div>
           <div class="media" style="aspect-ratio:16/10"><img src="../assets/img/projects/zzalign-card.jpg" alt="The current version of the same view, where the summary cards show the change from baseline to device and the suction cards read N/A, data pending" loading="lazy" style="object-position:center top"></div>
-          <figcaption>Late October 2025, when the first participant’s nights went in, and the current version. The cards changed from Night 1 values to the change from baseline to device, the placeholder suction numbers became an honest “data pending,” and the signal timeline was added below.</figcaption>
+          <figcaption>Late October 2025, when the first participant’s nights went in, and the current version, where the cards show the change from baseline to device.</figcaption>
         </figure>
         <figure class="figure figure--pair">
           <div class="media" style="aspect-ratio:1800/1366"><img src="../assets/img/projects/zzalign-timeline-window.jpg" alt="The Signal Timeline Analysis panel in thirty-second window mode: six stacked traces for sleep position, activity, flow, SpO2, cRIP flow, and audio volume over window 1 of 1021, with previous and next buttons" loading="lazy"></div>
           <div class="media" style="aspect-ratio:1800/1366"><img src="../assets/img/projects/zzalign-timeline-fullnight.jpg" alt="The same six traces in full-night view, with the x-axis in hours, where the position trace shows long stretches on each side and the SpO2 trace shows dips that get denser toward morning" loading="lazy"></div>
-          <figcaption>The same night at two zoom levels. Thirty-second windows are how a sleep study is scored, and the full-night view is where the shape of the night shows, like the long stretches on one side and the way the oxygen trace gets rougher after the sixth hour.</figcaption>
+          <figcaption>The same night at two zoom levels, the thirty-second windows a sleep study is scored in, and the full night, where the oxygen trace gets rougher after the sixth hour.</figcaption>
         </figure>
         <figure class="figure figure--pair">
           <div class="media" style="aspect-ratio:16/10"><img src="../assets/img/projects/zzalign-blender-apnea.jpg" alt="Blender viewport of the anatomical head model in profile, with the tongue in pink, the pharynx muscles in red, and a trail of blue spheres marking airflow through the nasal passage" loading="lazy"></div>
           <div class="media" style="aspect-ratio:16/10"><img src="../assets/img/projects/zzalign-blender-device.jpg" alt="The same model with the night guard and cup added in cyan around the front of the tongue, and the material panel open on the right" loading="lazy"></div>
-          <figcaption>The two Blender scenes behind the animation. The apnea clip on the left, with the blue spheres standing in for airflow, and the device clip on the right once the guard and cup were in.</figcaption>
+          <figcaption>The two Blender scenes, the apnea clip with blue spheres standing in for airflow, and the device clip with the guard and cup in.</figcaption>
         </figure>
       </section>
 
       <section class="cs-section" id="findings">
-        <span class="label">05 · Findings</span>
-        <h2>What I learned</h2>
+        <span class="label">05</span>
+        <h2>Findings</h2>
         <ul class="findings">
-          <li><h3>The unit of comparison is the night, not the hour</h3><p>My first sketches treated the data as time series, because that’s what it looks like coming out of the sensors. The working group read it as three numbers, baseline, CPAP, and device, and everything they wanted to know was a difference between two of them. Once nights became columns, the table almost designed itself.</p></li>
-          <li><h3>Numbers first, graphs on demand</h3><p>The suggestion to show just numbers was the one I resisted most and the one that held up best. The summary cards now carry the baseline, the CPAP night, and the device night for AHI, plus the change from baseline for the rest, and the graphs live below for whoever wants to check where a number came from.</p></li>
-          <li><h3>One signal needs two zoom levels</h3><p>A night is over a thousand thirty-second windows. Stepping through them is how a sleep technologist scores events, but it hides the shape of the night, so the full-night view downsamples the same six channels into hours. Looking at the first participant’s baseline night, the oxygen dips get denser in the last third of the night, which is the kind of thing you only see zoomed out.</p></li>
-          <li><h3>The pipeline was most of the work</h3><p>Each night’s EDF is over half a gigabyte, so the extraction script streams it in thirty-second blocks and resamples to ten samples per second, which brings a night down to a 22 MB CSV the dashboard can hold in memory. The report numbers come out of the PDF with regular expressions. The pump log took the longest, because its frame format wasn’t documented and I had to work it out by inspecting the file.</p></li>
-          <li><h3>Something that didn’t work: survey answers inside the hover tooltips</h3><p>I liked the idea of reading a drop in oxygen next to what the participant said, and I built the contextual text for it. In practice the surveys aren’t tied to a time, so there was nothing honest to attach to a given second of signal, and I think it would have implied a connection the data doesn’t support. The comments became their own panel, with each quote colored by how it reads. That panel still runs on placeholder text until the survey export is wired in.</p></li>
+          <li><h3>The unit of comparison is the night</h3><p>My first sketches treated the data as time series, because that’s what comes out of the sensors, but the working group read it as three numbers, baseline, CPAP, and device, and once nights became columns the table almost designed itself.</p></li>
+          <li><h3>Numbers first, graphs on demand</h3><p>The suggestion to show just numbers was the one I resisted most and the one that held up best, so the summary cards carry the numbers and the graphs live below for whoever wants to check where one came from.</p></li>
+          <li><h3>One signal needs two zoom levels</h3><p>Stepping through thirty-second windows is how a sleep technologist scores events, but it hides the shape of the night, like the oxygen dips getting denser in the last third of the first participant’s baseline night.</p></li>
+          <li><h3>The pipeline was most of the work</h3><p>Each night’s EDF is over half a gigabyte, so the extraction script streams it in blocks and brings a night down to a 22 MB CSV the dashboard can hold in memory, and the undocumented pump log took the longest.</p></li>
+          <li><h3>Survey answers inside the hover tooltips didn’t work</h3><p>The surveys aren’t tied to a time, so there was nothing honest to attach to a given second of signal, and I think it would have implied a connection the data doesn’t support. The comments became their own panel.</p></li>
         </ul>
       </section>
 
       <section class="cs-section" id="outcome">
-        <span class="label">06 · Outcome</span>
-        <h2>What came out of it</h2>
+        <span class="label">06</span>
+        <h2>Outcome</h2>
         <div class="prose">
-          <p>The dashboard runs on the lab machine as the fourth prototype, with the first participant’s three nights loaded, and both repositories are public. Since the app only runs locally, there’s also a <a href="../zzalign-dashboard/">snapshot of the dashboard on this site</a>, with the first participant’s nights and both timeline views. The <a href="https://github.com/yanmaggie53/zzAlign-patient-dashboard">dashboard repository</a> has the Dash app, the sample data, and the steps for adding a night. The <a href="https://github.com/yanmaggie53/zzAlign-signal-scripting">scripting repository</a> has the three conversion scripts and the watcher that feeds the dashboard. As of spring 2026 the device-side cards for suction stability and mean suction still read “data pending,” because the pump log format is decoded but not yet plotted, and bringing the surveys in from REDCap is the next step.</p>
-          <p>Outside the dashboards, I processed participants’ dental scans into personalized mouthguard designs in Autodesk Fusion and thermoformed the guards used in testing, cast a silicone tongue from 3D printed molds for the benchtop anatomical model the lab uses to refine the design, and pitched and ran the Facebook ad campaign for recruitment, which drew around four hundred interested people. The animation below is the one I made for the lab’s presentations and pitches.</p>
+          <p>The dashboard runs on the lab machine as the fourth prototype, with the first participant’s three nights loaded, and since the app only runs locally there’s also a <a href="../zzalign-dashboard/">snapshot of the dashboard on this site</a>. The <a href="https://github.com/yanmaggie53/zzAlign-patient-dashboard">dashboard repository</a> has the Dash app, the sample data, and the steps for adding a night, and the <a href="https://github.com/yanmaggie53/zzAlign-signal-scripting">scripting repository</a> has the three conversion scripts and the watcher. As of spring 2026 the suction cards still read “data pending,” and bringing the surveys in from REDCap is the next step.</p>
+          <p>Outside the dashboards, I processed participants’ dental scans into personalized mouthguard designs in Autodesk Fusion and thermoformed the guards used in testing, cast a silicone tongue for the lab’s benchtop model, and ran the Facebook ad campaign for recruitment, which drew around four hundred interested people.</p>
         </div>
         <figure class="figure" style="margin-top:28px">
           <div class="media" style="aspect-ratio:16/9">
@@ -202,12 +202,11 @@
       </section>
 
       <section class="cs-section" id="reflection">
-        <span class="label">07 · Reflection</span>
-        <h2>What worked, what didn’t, what’s next</h2>
+        <span class="label">07</span>
+        <h2>Limitations and future work</h2>
         <div class="reflect">
-          <div><h3>What worked</h3><p>Bringing something unfinished to the working group every week. The two specs got a sharper answer than a single polished design would have, and the critique that I pushed back on at first, numbers over graphs, is the part of the dashboard I’d keep. Getting real data in early also mattered, since the sample data had hidden how messy the exports were.</p></div>
-          <div><h3>Limitations</h3><p>One participant’s data so far, and a survey panel that is still placeholder text. The apnea rule in the timeline is a simple threshold, not the scored events from Noxturnal, so it’s a rough guide rather than a clinical count. And the dashboard has only been reviewed in meetings, not tested with someone trying to use it on their own.</p></div>
-          <div><h3>What I’d study next</h3><p>Whether the view changes what the researchers do, which means sitting with them while they read a new participant and seeing where they go first. I’d also want to bring in a wearable as a fourth bin of data, and find out whether a participant’s own account can be placed in time at all, maybe with a short morning check-in instead of a single post-trial survey, so the qualitative side can sit next to the signals honestly.</p></div>
+          <div><h3>Limitations</h3><p>One participant’s data so far, and a survey panel that is still placeholder text. The apnea rule in the timeline is a simple threshold rather than the scored events from Noxturnal, so it’s a rough guide and not a clinical count, and the dashboard has only been reviewed in meetings, not tested with someone using it on their own.</p></div>
+          <div><h3>Future work</h3><p>That left me asking whether the view changes what the researchers do, which means sitting with them while they read a new participant and seeing where they go first. I’d also want to bring in a wearable as a fourth bin of data, and find out whether a participant’s own account can be placed in time at all.</p></div>
         </div>
       </section>
 

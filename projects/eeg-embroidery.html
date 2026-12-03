@@ -34,14 +34,14 @@
       <nav class="toc" aria-label="On this page">
         <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#question">Design question</a></li>
+          <li><a href="#question">Research question</a></li>
           <li><a href="#context">Context</a></li>
           <li><a href="#leadup">Lead-up</a></li>
           <li><a href="#methods">Methods</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#findings">Findings</a></li>
           <li><a href="#outcome">Outcome</a></li>
-          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#reflection">Limitations and future work</a></li>
         </ol>
       </nav>
       <div data-daybar></div>
@@ -57,7 +57,7 @@
           <span class="label">Biosignals · digital craft</span>
         </div>
         <h1 class="cs-title cs-title--long">The Space Between: <em>an EEG-guided embroidery machine</em></h1>
-        <p class="cs-summary">The Space Between is a hands-free embroidery machine that you steer with your head and your attention. A BrainCo EEG headband tracks the wearer’s head movement and attention level, and head movement drives a two-axis plotter that moves the fabric hoop under a Brother embroidery machine while attention sets the stitching speed, so the person and the machine both have a say in where the same line of thread goes. It was my group’s final project for MAS.S60 Critical Matter: Emotive Design from Fashion to Urban Scale, and it grew out of two mini projects earlier in the semester, one that turned brainwaves into crochet patterns and one that gave embroidered geometry a physical behavior.</p>
+        <p class="cs-summary">The Space Between is a hands-free embroidery machine that you steer with your head and your attention. A BrainCo EEG headband reads both, head movement drives a two-axis plotter that moves the fabric hoop under a Brother embroidery machine, and attention sets the stitching speed, so the person and the machine share one line of thread. It was my group’s final project for MAS.S60 Critical Matter, after two mini projects.</p>
       </header>
 
       <div class="media cs-hero">
@@ -66,124 +66,124 @@
 
       <dl class="glance">
         <div><dt class="label">My role</dt><dd><span class="todo">What you owned on the team, e.g. the plotter and hoop mount, the EEG-to-motion mapping, the embroidery tests, the video</span></dd></div>
-        <div><dt class="label">Timeline</dt><dd>October to December 2025 (two mini projects, then a three-week final build)</dd></div>
+        <div><dt class="label">Timeline</dt><dd>October to December 2025, with a three-week final build</dd></div>
         <div><dt class="label">Context</dt><dd>MAS.S60 Critical Matter: Emotive Design from Fashion to Urban Scale, taught by Behnaz Farahi, MIT Media Lab</dd></div>
         <div><dt class="label">Team</dt><dd>Annie Xing, Yao Wang, Giacomo Puri Purini, Awu Chen, and me</dd></div>
-        <div class="wide"><dt class="label">Methods</dt><dd>Literature review on EEG and craft, biosignal mapping and rapid prototyping, material experiments with heat-reactive thread, digital fabric simulation, hardware modification, an interview with a master embroiderer, and in-lab demos</dd></div>
+        <div class="wide"><dt class="label">Methods</dt><dd>Literature review, biosignal mapping, material experiments with heat-reactive thread, fabric simulation, hardware modification, an interview with a master embroiderer, and in-lab demos</dd></div>
         <div><dt class="label">Tools</dt><dd>BrainCo EEG headband and Zenlite SDK, Python, p5.js, Brother embroidery machine, two-axis plotter, Chizimi shrink thread and LCE fiber, FLIR thermal camera</dd></div>
-        <div><dt class="label">Presented</dt><dd>Final presentation, December 15, 2025</dd></div>
-        <div><dt class="label">Input and output</dt><dd>Input: head movement and attention level from EEG. Output: a stitched line on fabric, and a digital twin of the same line on screen.</dd></div>
+        <div><dt class="label">Presented</dt><dd>December 15, 2025</dd></div>
+        <div><dt class="label">Input and output</dt><dd>Input: head movement and attention level from EEG. Output: a stitched line on fabric and a digital twin on screen.</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
-        <span class="label">01 · Design question</span>
-        <h2>What were we trying to find out?</h2>
+        <span class="label">01</span>
+        <h2>Research question</h2>
         <blockquote class="question">
           We wanted to know where creativity actually lives, whether it’s in the hand, in the machine, or in the space between the two, and what happens to a craft when the tool it depends on moves from the hand to the mind.
-          <cite>We kept coming back to this over the semester. Each project answered a smaller version of it, and the final one put a person and a machine on the same line of thread.</cite>
+          <cite>Each project that semester answered a smaller version of this.</cite>
         </blockquote>
       </section>
 
       <section class="cs-section" id="context">
-        <span class="label">02 · Context</span>
-        <h2>Why this mattered</h2>
+        <span class="label">02</span>
+        <h2>Context</h2>
         <div class="prose">
-          <p>Craft has always depended on the hands, but hands shake and eyesight goes, and a craftsperson whose hands aren’t steady anymore or whose sight is going usually gets left out when people talk about who a maker is. We wanted to ask who gets to be a maker if the primary tool of craft can shift from manual dexterity to attention.</p>
-          <p>One person grounded that question for us. Kiyomi Osawa is a master of yokoburi, the horizontal swing embroidery of Kiryu, Japan, where she has sewn since she was seventeen. She lost half her eyesight at 73 and still embroiders, and the way she puts it is that thread is paint and the needle is a brush. My group interviewed her about how the industry treated the people who did its most skilled work and why she decided to change it, and her practice became the reference point for a machine that shares control with the hand rather than replacing it.</p>
-          <p>We also borrowed an idea from neuroscience, which is that creative flow is a sustained tension between the default mode network (imagination, association, daydreaming) and the executive control network (evaluation, focus, decision). If one of them dominates, you get work that is either novel but impractical or feasible but predictable, and that idea runs through all three projects.</p>
+          <p>Craft has always depended on the hands, but hands shake and eyesight goes, and a craftsperson whose hands or sight are failing usually gets left out of who counts as a maker. We wanted to ask who gets to be a maker if the primary tool of craft shifts from dexterity to attention.</p>
+          <p>Kiyomi Osawa grounded that question for us. She is a master of yokoburi, the horizontal swing embroidery of Kiryu, Japan, and she lost half her eyesight at seventy-three and still embroiders. My group interviewed her, and her practice became the reference point for a machine that shares control with the hand rather than replacing it.</p>
+          <p>We also borrowed an idea from neuroscience, which is that creative flow is a tension between the default mode network, which imagines and associates, and the executive control network, which evaluates and decides.</p>
         </div>
       </section>
 
       <section class="cs-section" id="leadup">
-        <span class="label">03 · Lead-up</span>
-        <h2>Two mini projects that pointed the way</h2>
+        <span class="label">03</span>
+        <h2>Lead-up</h2>
         <div class="prose">
-          <p><strong>Mini Project 1, October.</strong> We built a tool to observe creativity. A BrainCo EEG headset streamed brainwave band powers through a small Python bridge (Welch power spectral density over the raw signal, then a WebSocket) into a p5.js crochet pattern visualizer. Each band drove a parameter of a radial crochet motif, so theta set the petal radius, alpha the number of petal buds, low beta the petal ring, and high beta the spacing of the links between neighbors. A simple score weighed alpha and theta against beta and gamma to show whether the wearer was drifting toward the default mode or the executive side. Then one of us crocheted the pattern the brain had generated. It worked, but it also showed us the limit of just observing. If all the system does is reflect your brain state back at you, there’s nothing to push against, and we think flow needs something pushing back rather than just a display.</p>
+          <p><strong>Mini Project 1, October.</strong> We built a tool to observe creativity. A BrainCo EEG headset streamed brainwave band powers through a small Python bridge into a p5.js crochet pattern visualizer, and a simple score weighed alpha and theta against beta and gamma to show whether the wearer was drifting toward the default mode or the executive side. Then one of us crocheted the pattern the brain had generated. It worked, but if the system only reflects your brain state back at you, there’s nothing to push against, and we think flow needs something pushing back.</p>
         </div>
         <figure class="figure" style="margin-top:28px">
           <div class="media" style="aspect-ratio:2000/413"><img src="../assets/img/projects/eeg-mp1-strip.jpg" alt="Four panels: a crochet stitch diagram, a hand crocheting in front of the p5.js visualizer, the generated radial pattern, and the finished crocheted motif" loading="lazy"></div>
-          <figcaption>Mini Project 1, left to right: a crochet chart, the EEG-driven visualizer in use, the generated motif, and the crocheted result.</figcaption>
+          <figcaption>Mini Project 1: the crochet chart, the visualizer in use, the generated motif, and the crocheted result.</figcaption>
         </figure>
         <div class="prose" style="margin-top:36px">
-          <p><strong>Mini Project 2, November.</strong> We moved from the hand to the machine and from the screen to material, and the point was to turn geometry and tension into variables we could control. Using a Brother embroidery machine we stitched geometric patterns (a lattice of circles and octagons, parallel waves) in two heat-reactive threads, Chizimi shrink thread and liquid crystal elastomer fiber. Applying heat with a heat gun, and watching it with a thermal camera, made the stitched geometry contract and pucker the fabric into a three-dimensional texture. We ran a digital simulation of the same patterns alongside the physical samples to see how well the geometry predicted the behavior. What we took away was that geometry plus tension plus heat gives you a behavior, and that the machine’s stitch-by-stitch controls could be handed back to the person at the hoop.</p>
+          <p><strong>Mini Project 2, November.</strong> We moved from the hand to the machine and from the screen to material. On a Brother embroidery machine we stitched lattices and parallel waves in two heat-reactive threads, Chizimi shrink thread and liquid crystal elastomer fiber, and heat from a heat gun made the stitched geometry contract and pucker the fabric into a three-dimensional texture. What we took away was that geometry plus tension plus heat gives you a behavior, and that the machine’s stitch-by-stitch controls could be handed back to the person at the hoop.</p>
         </div>
         <figure class="figure" style="margin-top:28px">
           <div class="media" style="aspect-ratio:16/9"><img src="../assets/img/projects/eeg-mp2-compare.jpg" alt="Three side-by-side panels labeled Chizimi Thread, LCE Fiber, and Simulation, showing a stitched lattice pattern being heated and its simulated counterpart" loading="lazy"></div>
-          <figcaption>Mini Project 2 after heating, with the same lattice stitched in Chizimi thread and LCE fiber and the digital simulation alongside.</figcaption>
+          <figcaption>Mini Project 2 after heating, in Chizimi thread, in LCE fiber, and in the simulation.</figcaption>
         </figure>
         <figure class="figure figure--pair">
           <div class="media" style="aspect-ratio:3/4"><img src="../assets/img/projects/eeg-mp2-heat.jpg" alt="Thermal camera view of a heat gun warming an embroidered square of fabric, reading 33.2 degrees" loading="lazy"></div>
           <div class="media" style="aspect-ratio:3/4"><img src="../assets/img/projects/eeg-mp2-grid.jpg" alt="Grey fabric embroidered with a lattice of circles that has contracted into a raised, puckered texture" loading="lazy" style="object-position:center 40%"></div>
-          <figcaption>Left: heating a sample under the thermal camera. Right: the lattice after heating, contracted into a raised texture.</figcaption>
+          <figcaption>Left: heating a sample under the thermal camera. Right: the lattice after heating.</figcaption>
         </figure>
       </section>
 
       <section class="cs-section" id="methods">
-        <span class="label">04 · Methods</span>
-        <h2>How we approached the final project, and why</h2>
+        <span class="label">04</span>
+        <h2>Methods</h2>
         <div class="prose">
-          <p>The mini projects gave us an input we trusted (EEG band powers and head motion from the headband), a machine we knew (the Brother embroidery machine), and a reason to put them together, which was to make technology that takes part in the making rather than just observing it. The final project moved from a sequential loop, where you think and then make, to a simultaneous one where the person and the machine act on the fabric at the same time and control is shared between them.</p>
+          <p>The mini projects gave us an input we trusted, a machine we knew, and a reason to put them together, which was to make technology that takes part in the making rather than just observing it, so the final project moved from thinking and then making to the person and the machine acting on the fabric at the same time.</p>
         </div>
         <table class="methods" style="margin-top:24px">
-          <thead><tr><th scope="col">Method</th><th scope="col">Why this method</th><th scope="col">What it gave us</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it gave us</th></tr></thead>
           <tbody>
-            <tr><td>Interview with a master craftsperson</td><td>We needed the question to come from an actual practice rather than from the hardware, and Osawa-san’s account of Kiryu’s embroidery industry and of continuing to sew with half her sight is what grounded the accessibility framing.</td><td>The reference point for what sharing control should feel like, and the opening of our final video.</td></tr>
-            <tr><td>Biosignal to motion mapping</td><td>Head movement is a signal almost everyone can produce, and attention is the state we most wanted to make visible. Mapping one to position and the other to speed kept the two easy to tell apart.</td><td>Head movement drives the x and y of the plotter, and attention level sets the stitching speed.</td></tr>
-            <tr><td>Hardware modification</td><td>A commercial embroidery machine follows its own file. To let a person steer it live we had to move the fabric ourselves and take over the pedal.</td><td>A two-axis plotter carrying the hoop under the needle, and programmable speed control in place of the foot pedal.</td></tr>
-            <tr><td>Digital twin</td><td>The stitch happens under the needle, where you can’t see it well. A live trace on screen lets the person see what the machine is doing as it happens and lets us compare what they meant to do against what came out afterward.</td><td>A record of each session, with the path the head drew and where the machine drifted or resisted.</td></tr>
-            <tr><td>Two task modes</td><td>A pre-printed pattern tests following and a blank hoop tests exploring. We wanted both in the same system so that drifting off the line could read as part of the back and forth rather than as an error.</td><td>A maze pattern to trace, and a free-form mode with no pattern at all.</td></tr>
+            <tr><td>Interview with a master craftsperson</td><td>Osawa-san’s account of sewing with half her sight, which grounded the accessibility framing and opens our final video.</td></tr>
+            <tr><td>Biosignal to motion mapping</td><td>Head movement drives the plotter’s x and y, and attention level sets the stitching speed.</td></tr>
+            <tr><td>Hardware modification</td><td>A two-axis plotter carrying the hoop under the needle, and programmable speed control in place of the foot pedal.</td></tr>
+            <tr><td>Digital twin</td><td>A live trace on screen of a stitch you can’t see well under the needle, and a record of where the machine drifted or resisted.</td></tr>
+            <tr><td>Two task modes</td><td>A maze pattern to trace, which tests following, and a free-form mode, which tests exploring.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="cs-section" id="process">
-        <span class="label">05 · Process</span>
-        <h2>What we actually did</h2>
+        <span class="label">05</span>
+        <h2>Process</h2>
         <ol class="process">
           <li>
             <h3>Deciding the path</h3>
             <span class="when">Week of November 24</span>
-            <p>We met at the Media Lab twice a week. The first decision was to buy a plotter and build the system around moving the fabric rather than the needle. We split the work across the machine documentation, CAD and 3D printing, the programming, and replacing the pedal with speed control driven by the headband, and we looked into whether the headband could also pick up eye movement.</p>
+            <p>The first decision was to buy a plotter and build the system around moving the fabric rather than the needle, and we split the work across the machine documentation, CAD and 3D printing, the programming, and the pedal replacement.</p>
           </li>
           <li>
             <h3>Building the machine</h3>
             <span class="when">Week of December 1</span>
-            <p>A second plotter order went in, and we settled on the Brother machine for the demo. The motor hack and the pedal replacement happened in parallel. We also kept going back and forth on who this was actually for, whether it was blind makers, makers with motor impairments, or the bigger question of who gets to make at all, and Osawa-san’s story was what kept bringing us back to the people it was supposed to be about.</p>
+            <p>We settled on the Brother machine for the demo, and the motor hack and the pedal replacement happened in parallel. We kept going back and forth on who this was for, whether blind makers, makers with motor impairments, or the bigger question of who gets to make at all.</p>
           </li>
           <li>
             <h3>Closing the loop</h3>
             <span class="when">Week of December 8</span>
-            <p>Head movement from the headband was wired to the plotter’s x and y, attention level to the stitch speed, and the digital twin began recording what the fabric received. We stitched the maze pattern and then went free-form, watching where the machine followed and where it pulled.</p>
+            <p>Head movement was wired to the plotter’s x and y, attention level to the stitch speed, and the digital twin began recording what the fabric received. We stitched the maze pattern and then went free-form, watching where the machine followed and where it pulled.</p>
           </li>
           <li>
             <h3>Presenting it</h3>
             <span class="when">December 15</span>
-            <p>In the final presentation we framed the semester as a move from observing to working together, from the mirror of Mini Project 1, to the controllable material of Mini Project 2, to finally a partner. The claim we ended on was that once the EEG starts pulling the fabric, the person and the machine share control of the work.</p>
+            <p>We framed the semester as a move from observing to working together, and the claim we ended on was that once the EEG starts pulling the fabric, the person and the machine share control of the work.</p>
           </li>
         </ol>
         <figure class="figure figure--pair">
           <div class="media" style="aspect-ratio:3/4"><img src="../assets/img/projects/eeg-plotter-aerial.jpg" alt="Aerial view of the two-axis plotter carrying the embroidery hoop under the Brother machine, with a stitched maze visible on the fabric" loading="lazy"></div>
           <div class="media" style="aspect-ratio:3/4"><img src="../assets/img/projects/eeg-twin.jpg" alt="The digital twin on a dark screen: a thin line tracing a maze-like path, with a dot marking the current position of the needle" loading="lazy"></div>
-          <figcaption>Left: the plotter moving the hoop under the needle, seen from above. Right: the digital twin recording the same path.</figcaption>
+          <figcaption>The plotter moving the hoop under the needle, and the digital twin recording the same path.</figcaption>
         </figure>
       </section>
 
       <section class="cs-section" id="findings">
-        <span class="label">06 · Findings</span>
-        <h2>What we learned</h2>
+        <span class="label">06</span>
+        <h2>Findings</h2>
         <ul class="findings">
-          <li><h3>Showing someone their brain activity wasn’t enough</h3><p>Mini Project 1 made cognition visible and left the person in full control, and the whole thing felt flat because nothing was pushing back. We think the final system worked because the machine actually did push back.</p></li>
-          <li><h3>Where the stitch left the printed line was the interesting part</h3><p>With the pre-printed maze, you can see exactly where the person followed the line and where they drifted, so the finished piece reads as a record of someone’s attention rather than a list of mistakes.</p></li>
-          <li><h3>Material has agency too</h3><p>Mini Project 2 showed that thread, heat, and fabric tension shape the outcome on their own. In the final system the fabric resists the plotter and the needle, so the finished piece is worked out between the person’s mind, the machine, and the material.</p></li>
-          <li><h3>The hardest part was the handoff</h3><p>Getting a commercial machine to accept live control meant replacing its pedal and moving the fabric ourselves. The interaction only made sense to people once speed and position were separated into two different signals.</p></li>
+          <li><h3>Showing someone their brain activity wasn’t enough</h3><p>Mini Project 1 left the person in full control, and it felt flat because nothing was pushing back. We think the final system worked because the machine did.</p></li>
+          <li><h3>Where the stitch left the printed line was the interesting part</h3><p>With the maze you can see where the person followed the line and where they drifted, so the piece reads as a record of someone’s attention rather than a list of mistakes.</p></li>
+          <li><h3>Material has agency too</h3><p>The fabric resists the plotter and the needle, so the finished piece is worked out between the person’s mind, the machine, and the material.</p></li>
+          <li><h3>The hardest part was the handoff</h3><p>Getting a commercial machine to accept live control meant replacing its pedal and moving the fabric ourselves, and people only understood the interaction once speed and position were separate signals.</p></li>
         </ul>
       </section>
 
       <section class="cs-section" id="outcome">
-        <span class="label">07 · Outcome</span>
-        <h2>What came out of it</h2>
+        <span class="label">07</span>
+        <h2>Outcome</h2>
         <div class="prose">
-          <p>We ended up with a working system, a two-axis plotter and a Brother embroidery machine driven by a BrainCo EEG headband, with a digital twin on screen. It can stitch a pre-printed pattern or run free-form, and it works with different fabrics and patterns for people of different skill levels. The final video opens with our interview with Osawa-san and closes with the machine in use.</p>
+          <p>We ended up with a working system, the plotter and the Brother machine driven by the headband, with a digital twin on screen. It can stitch a pre-printed pattern or run free-form, and the final video opens with our interview with Osawa-san and closes with the machine in use.</p>
         </div>
         <figure class="figure" style="margin-top:28px">
           <div class="media" style="aspect-ratio:16/9">
@@ -191,17 +191,16 @@
               <source src="../assets/video/eeg-demo.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption>The system demo from our final video, showing the setup, the headband mapping, the digital twin, and free-form stitching.</figcaption>
+          <figcaption>The demo from our final video, with the headband mapping, the digital twin, and free-form stitching.</figcaption>
         </figure>
       </section>
 
       <section class="cs-section" id="reflection">
-        <span class="label">08 · Reflection</span>
-        <h2>What worked, what didn’t, what’s next</h2>
+        <span class="label">08</span>
+        <h2>Limitations and future work</h2>
         <div class="reflect">
-          <div><h3>What worked</h3><p>Building up through two mini projects meant the final one started with an input and a machine we already trusted, so the three weeks went into the handoff between them rather than into basics. Separating position from speed meant people understood the interaction within seconds.</p></div>
-          <div><h3>Limitations</h3><p>We had three weeks to build it, and we only ever demoed it ourselves in the lab rather than with the blind or motor-impaired makers it was meant for. We didn’t evaluate whether people can learn to control their attention to get the line they want, and the study design we sketched out for novices, experienced makers, and blind or motor-impaired participants stayed a proposal.</p></div>
-          <div><h3>What I’d study next</h3><p>That left me asking how makers experience the split in agency between their cognitive state, their hands, and the machine, whether particular cognitive and machine states leave a visual signature in the stitching that stays stable, whether people can learn to shift their state to get the line they want, and most of all whether this gives makers with visual or motor impairments creative agency they’d recognize as their own.</p></div>
+          <div><h3>Limitations</h3><p>We had three weeks, and we only ever demoed it ourselves in the lab rather than with the blind or motor-impaired makers it was meant for. We didn’t evaluate whether people can learn to control their attention to get the line they want, and the study we sketched out stayed a proposal.</p></div>
+          <div><h3>Future work</h3><p>That left me asking how makers experience the split in agency between their cognitive state, their hands, and the machine, whether particular cognitive and machine states leave a stable visual signature in the stitching, and most of all whether this gives makers with visual or motor impairments creative agency they’d recognize as their own.</p></div>
         </div>
       </section>
 

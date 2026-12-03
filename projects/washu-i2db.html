@@ -40,7 +40,7 @@
           <li><a href="#process">Process</a></li>
           <li><a href="#findings">Findings</a></li>
           <li><a href="#outcome">Outcome</a></li>
-          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#reflection">Limitations and future work</a></li>
         </ol>
       </nav>
       <div data-daybar></div>
@@ -55,7 +55,7 @@
           <span class="label">SAFE-T Lab, Anesthesiology</span>
         </div>
         <h1 class="cs-title cs-title--long">Iterative User-Centered Evaluation of a <em>Machine Learning–Augmented</em> Postoperative Risk Summary Report</h1>
-        <p class="cs-summary">Machine learning models can flag surgical patients at risk for complications like delirium, pneumonia, or blood clots, but only if clinicians can read the prediction, trust it, and act on it at the right moment. This past summer, with the SAFE-T Lab, led by Dr. Joanna Abraham, at the Washington University in St. Louis School of Medicine, I worked on two studies of tools used during OR to ICU handoffs. For the first, I observed handoffs from inside operating rooms as surgeries ended and patients were transferred to the ICU team, since that handoff is where the risk report would eventually live. For the second, I helped conduct the third phase of a usability study of an ML-augmented risk report for postoperative ICU care.</p>
+        <p class="cs-summary">Machine learning models can flag surgical patients at risk for complications like delirium, pneumonia, or blood clots, but only if clinicians can read the prediction, trust it, and act on it in time. This past summer, with the SAFE-T Lab at WashU Medicine, I observed OR to ICU handoffs and helped conduct the third phase of a usability study of an ML-augmented risk report for postoperative ICU care.</p>
       </header>
 
       <figure class="figure" style="margin-top:40px">
@@ -67,22 +67,22 @@
           </div>
           <iframe src="https://yanmaggie53.github.io/bids-postop-handoff/" title="The Postoperative Handoff Process: Maggie's mid-program presentation site" loading="lazy"></iframe>
         </div>
-        <figcaption>My mid-program presentation, which I built as a website instead of slides. It covers the first month of the internship (late May to early July 2026), which was the OR-to-ICU handoff quality improvement study. Scroll inside it, and click the ▾ markers on the workflow to see the proposed additions.</figcaption>
+        <figcaption>My mid-program presentation on the OR-to-ICU handoff study, built as a website instead of slides. Click the ▾ markers on the workflow to see the proposed additions.</figcaption>
       </figure>
 
       <dl class="glance">
-        <div><dt class="label">My role</dt><dd>Bioinformatics Research Intern, BIDS program. I observed OR to ICU handoffs, coded the observation notes into themes, helped run the phase III cognitive walkthroughs, and was first author on the summer poster.</dd></div>
+        <div><dt class="label">My role</dt><dd>Bioinformatics Research Intern, BIDS program. I observed handoffs, coded the notes into themes, helped run the phase III cognitive walkthroughs, and was first author on the poster.</dd></div>
         <div><dt class="label">Timeline</dt><dd>Late May–July 2026 (the full study ran April 2025–July 2026)</dd></div>
         <div><dt class="label">Lab</dt><dd>SAFE-T Lab, Department of Anesthesiology, WashU Medicine · Institute for Informatics, Data Science &amp; Biostatistics (I2DB)</dd></div>
-        <div class="wide"><dt class="label">Methods</dt><dd>Field observation of handoffs, open coding, cognitive walkthroughs, retrospective interviews, post-study usability questionnaires (PSSUQ), thematic analysis using the technology acceptance model, and content analysis using a usability problem taxonomy</dd></div>
+        <div class="wide"><dt class="label">Methods</dt><dd>Field observation, open coding, cognitive walkthroughs, retrospective interviews, post-study usability questionnaires (PSSUQ), thematic analysis with the technology acceptance model, and content analysis with a usability problem taxonomy</dd></div>
         <div><dt class="label">Participants</dt><dd>13 clinicians across 19 usability sessions</dd></div>
         <div class="wide"><dt class="label">Team</dt><dd>PI: Joanna Abraham, PhD. With Reshma Dangeti, Alicia Meng, Daoyi Zhu, Elise Eiden, Christopher King, and Thomas Kannampallil.</dd></div>
-        <div><dt class="label">Tools</dt><dd>Epic (the embedded handoff tool), a spreadsheet for coding the observation notes, and a hand-built website for the mid-program presentation</dd></div>
+        <div><dt class="label">Tools</dt><dd>Epic (the embedded handoff tool), a spreadsheet for coding, and a hand-built presentation website</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
-        <span class="label">01 · Research question</span>
-        <h2>What were we trying to find out?</h2>
+        <span class="label">01</span>
+        <h2>Research question</h2>
         <blockquote class="question">
           Is an ML-augmented postoperative risk report usable, interpretable, and feasible within real ICU workflows, and how should it change from one iteration to the next?
           <cite>Adapted from the study goal on our poster.</cite>
@@ -90,84 +90,84 @@
       </section>
 
       <section class="cs-section" id="context">
-        <span class="label">02 · Context</span>
-        <h2>Why this mattered</h2>
+        <span class="label">02</span>
+        <h2>Context</h2>
         <div class="prose">
-          <p>Postoperative complications are common, and they hit hardest for high-risk surgical patients who go to the ICU. Machine learning models can identify who is at risk early enough to prevent some of those complications. The team’s earlier work used a user-centered design approach to understand postoperative care challenges, build risk prediction models, and co-design a prototype risk report.</p>
-          <p>A prediction only helps if it reaches the right clinician at the right moment. One of those moments is the <strong>handoff</strong>, when a patient leaves the operating room for the ICU and everything that happened in surgery, what’s running, and what to watch for next has to travel with them. So the work had two halves, which were to understand the handoff as it happens today and to test whether clinicians can actually use the risk report.</p>
+          <p>Postoperative complications are common in high-risk surgical patients who go to the ICU, and machine learning models can identify who is at risk early enough to prevent some of them. The team had already built risk prediction models and co-designed a prototype risk report with clinicians.</p>
+          <p>However, a prediction only helps if it reaches the right clinician at the right moment, and one of those moments is the <strong>handoff</strong>, when a patient leaves the operating room for the ICU. So the work had two halves, understanding the handoff as it happens today and testing whether clinicians can actually use the report.</p>
         </div>
       </section>
 
       <section class="cs-section" id="methods">
-        <span class="label">03 · Methods</span>
-        <h2>How we approached it, and why</h2>
+        <span class="label">03</span>
+        <h2>Methods</h2>
         <div class="prose">
-          <p>The evaluation was an iterative, convergent mixed-methods usability study (mixed-methods meaning it combined observation and interviews with questionnaires) across three phases, with OR and ICU clinicians at WashU Medicine reviewing real surgery cases headed to the ICU. Each session ran 1.5–2 hours. I did the handoff observations and the open coding myself, helped conduct the phase III cognitive walkthroughs, and coded the clinicians’ feedback from them into themes.</p>
+          <p>The evaluation was an iterative, convergent mixed-methods usability study across three phases, combining observation and interviews with questionnaires, with OR and ICU clinicians reviewing real surgery cases in sessions of 1.5–2 hours.</p>
         </div>
         <table class="methods" style="margin-top:24px">
-          <thead><tr><th scope="col">Method</th><th scope="col">Why this method</th><th scope="col">What it gave us</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it gave us</th></tr></thead>
           <tbody>
-            <tr><td>Field observation of handoffs</td><td>We needed to see how the OR-to-ICU handoff actually works before asking anyone to add a new tool to it.</td><td>Field notes and timestamps from the end of surgery to ICU setup, and a map of the workflow.</td></tr>
-            <tr><td>Open coding of observation notes</td><td>We wanted the themes to come from what clinicians did and said rather than from our own assumptions.</td><td>Three themes, which were perceived usefulness, challenges, and suggestions for the Epic handoff tool.</td></tr>
-            <tr><td>Cognitive walkthroughs and retrospective interviews</td><td>We needed to watch clinicians interpret the risk report on real cases and hear them think through it out loud.</td><td>Where interpretation broke down, and why.</td></tr>
-            <tr><td>PSSUQ and case review forms</td><td>We needed a validated measure to track usability from phase to phase.</td><td>Usability scores for each phase.</td></tr>
-            <tr><td>Thematic and content analysis</td><td>We wanted to connect specific usability problems to whether clinicians would actually adopt the tool.</td><td>Emergent themes mapped onto the technology acceptance model, and a heat map of usability problems by phase.</td></tr>
+            <tr><td>Field observation of handoffs</td><td>Timestamped field notes from the end of surgery to ICU setup, and a map of the workflow.</td></tr>
+            <tr><td>Open coding of observation notes</td><td>Three themes, which were perceived usefulness, challenges, and suggestions for the Epic handoff tool.</td></tr>
+            <tr><td>Cognitive walkthroughs and retrospective interviews</td><td>Where interpretation of the risk report broke down, and why.</td></tr>
+            <tr><td>PSSUQ and case review forms</td><td>A usability score for each phase.</td></tr>
+            <tr><td>Thematic and content analysis</td><td>Themes mapped onto the technology acceptance model, and a heat map of usability problems by phase.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section class="cs-section" id="process">
-        <span class="label">04 · Process</span>
-        <h2>What I actually did</h2>
+        <span class="label">04</span>
+        <h2>Process</h2>
         <ol class="process">
           <li>
             <h3>Watching the handoff</h3>
             <span class="when">Late May–early July 2026</span>
-            <p>For a quality improvement study of the Epic-embedded postoperative handoff tool, I found myself decked out head to toe in blue scrubs, watching from the edge of operating rooms as surgeries ended. I was there to observe the current workflow and to encourage the anesthesia team to use the tool, and I took timestamped notes as the team prepared the patient, transported them, and handed off to the ICU team. When ICU clinicians had a moment, I asked for their feedback on the tool, and I also designed flyers to raise awareness of it. Something that happened a lot was someone from the care team jotting down notes on a scrap of paper, a wrapper, or the back of a napkin, perhaps because those were already nearby and the handoff report was only accessible on the phone through several clicks. Every team had its own way of passing information along, and it seemed to depend as much on who was standing where and what was within reach as on the tools themselves.</p>
+            <p>For a quality improvement study of the Epic-embedded postoperative handoff tool, I watched from the edge of operating rooms in blue scrubs as surgeries ended, taking timestamped notes from the end of surgery through the handoff to the ICU team. Something that happened a lot was someone jotting notes on the back of a napkin, perhaps because the handoff report was only accessible on the phone through several clicks.</p>
           </li>
           <li>
             <h3>Making sense of the notes</h3>
             <span class="when">June 2026</span>
-            <p>I transcribed handwritten notes into a spreadsheet and coded every sentence for statements about the report, and for barriers and facilitators in the handoff workflow. Patterns across the codes became three themes, which were perceived usefulness of the report, challenges (with the workflow, the tool, and integrating it), and suggestions for improvement and implementation.</p>
+            <p>I transcribed the notes into a spreadsheet and coded every sentence for statements about the report and for barriers and facilitators in the workflow.</p>
           </li>
           <li>
             <h3>Presenting it as a website instead of slides</h3>
             <span class="when">July 2026</span>
-            <p>For the mid-program presentation I built the site above, so people could trace a patient’s journey from the OR to the ICU and open the proposed additions to the workflow themselves.</p>
+            <p>For the mid-program presentation I built the site above, so people could trace a patient’s journey from the OR to the ICU themselves.</p>
           </li>
           <li>
             <h3>Evaluating the ML risk report</h3>
             <span class="when">July 2026</span>
-            <p>In the third phase of the usability study, clinicians worked through handoff tasks with a more advanced version of the risk report while we observed and recorded. The main objective of the walkthroughs was to identify any remaining usability issues, and I took notes on everything (I’m talking everything they said, their non-verbal cues, etc.). Afterward, I coded the clinicians’ feedback into themes.</p>
+            <p>In the third phase of the usability study, clinicians worked through handoff tasks with a more advanced version of the report while we observed and recorded. I took notes on everything they said and did, and afterward I coded their feedback into themes.</p>
           </li>
           <li>
             <h3>Pulling three phases together</h3>
             <span class="when">Late July 2026</span>
-            <p>We analyzed all three phases together and summarized the results in a poster at the end of the program, which I put together as first author.</p>
+            <p>We analyzed all three phases together and summarized the results in a poster, which I put together as first author.</p>
           </li>
         </ol>
       </section>
 
       <section class="cs-section" id="findings">
-        <span class="label">05 · Findings</span>
-        <h2>What we learned</h2>
+        <span class="label">05</span>
+        <h2>Findings</h2>
         <ul class="findings">
-          <li><h3>Clinicians saw real value in the report</h3><p>They described using it to anticipate complications, to prepare for handoffs and get ahead on notes, and as a teaching tool.</p></li>
-          <li><h3>Interpretation was the biggest barrier</h3><p>Risk categories without percentages or thresholds were hard to read, Shapley values (SHAP) were unfamiliar, since clinicians simply didn’t know what they meant, and features that didn’t seem clinically relevant lowered trust in the model.</p></li>
-          <li><h3>The visuals sometimes contradicted the data</h3><p>Red bars on a patient labeled low risk, bar lengths that didn’t match their values, and color coding that disagreed with clinicians’ own judgment all caused confusion.</p></li>
-          <li><h3>Clinicians worried about what the score would mean in practice</h3><p>Clinicians worried that associations would be read as causes, about legal accountability when they disagree with the model, and about what they’re actually supposed to do with a risk score.</p></li>
+          <li><h3>Clinicians saw real value in the report</h3><p>They described using it to anticipate complications, to prepare for handoffs, and as a teaching tool.</p></li>
+          <li><h3>Interpretation was the biggest barrier</h3><p>Risk categories without percentages or thresholds were hard to read, clinicians didn’t know what Shapley values (SHAP) meant, and features that didn’t seem clinically relevant lowered trust.</p></li>
+          <li><h3>The visuals sometimes contradicted the data</h3><p>Red bars on a patient labeled low risk, bar lengths that didn’t match their values, and colors that disagreed with clinicians’ own judgment all caused confusion.</p></li>
+          <li><h3>Clinicians worried about using the score in practice</h3><p>They worried that associations would be read as causes, about legal accountability when they disagree with the model, and about what to actually do with a risk score.</p></li>
         </ul>
         <div class="prose" style="margin-top:28px">
-          <p>Usability improved across the iterations, with overall PSSUQ scores going from <strong>3.25</strong> in Phase I to <strong>3.20</strong> in Phase II and <strong>2.83</strong> in Phase III, where lower is better. Usability had improved, but clinicians were still hesitant to trust the report, mostly because of the way information was being communicated to them. Consistent with prior work, explainability and interpretability remained the key barriers to clinician trust and adoption.</p>
+          <p>Usability improved across the iterations, with overall PSSUQ scores going from <strong>3.25</strong> in Phase I to <strong>3.20</strong> in Phase II and <strong>2.83</strong> in Phase III, where lower is better. However, clinicians were still hesitant to trust the report, and explainability and interpretability remained the key barriers to adoption.</p>
         </div>
       </section>
 
       <section class="cs-section" id="outcome">
-        <span class="label">06 · Outcome</span>
-        <h2>What came out of it</h2>
+        <span class="label">06</span>
+        <h2>Outcome</h2>
         <div class="prose">
-          <p>I presented a poster on the study at the end of the BIDS summer program. To inform implementation, the team observed one hundred postoperative handoffs and mapped the existing workflow to find where the report could fit, and we proposed integrating the ML risk report into the Epic-embedded handoff tool through a SMART on FHIR link.</p>
-          <p>The next step for the team is to refine the report based on the latest findings, integrate it into the handoff tool, and evaluate its effect on care continuity, clinician adoption, and patient safety. The report had already gone through more than a year of iteration before I joined its third phase, and finding out whether it changes how clinicians make decisions will take longer still. Since then, I’ve stayed on with the SAFE-T Lab for a scoping review of EHR-derived indicators of care team teamwork.</p>
+          <p>I presented a poster on the study at the end of the BIDS summer program. The team also observed one hundred handoffs and mapped the workflow to find where the report could fit, and we proposed integrating it into the Epic handoff tool through a SMART on FHIR link.</p>
+          <p>Since then, I’ve stayed on with the SAFE-T Lab for a scoping review of EHR-derived indicators of care team teamwork.</p>
         </div>
         <figure class="figure" style="margin-top:28px">
           <a class="media poster-link" href="../assets/docs/Maggie_Yan_BIDS_Poster_2026.pdf" style="aspect-ratio:4/3">
@@ -179,12 +179,11 @@
       </section>
 
       <section class="cs-section" id="reflection">
-        <span class="label">07 · Reflection</span>
-        <h2>What worked, what didn’t, what’s next</h2>
+        <span class="label">07</span>
+        <h2>Limitations and future work</h2>
         <div class="reflect">
-          <div><h3>What worked</h3><p>Being in the operating room before evaluating the report. Watching how people were actually using the technology we create for them, down to the notes on napkins, showed me that the real problems with trust only show up once a tool is in front of the people who have to use it.</p></div>
-          <div><h3>Limitations</h3><p>Thirteen clinicians across nineteen sessions, all at one health system. Trust is also harder to measure than usability. In the walkthroughs, I could hear that the clinicians were hesitant, but I had no way to measure whether they would follow the report when it was right and question it when it was wrong.</p></div>
-          <div><h3>What I’d study next</h3><p>That left me asking which forms of explanation fit how a clinician already thinks, and whether that fit helps clinicians tell when the model is right and when it isn’t, instead of just making them trust it more. The same risk estimate has to make sense to a clinician in the OR, a clinician in the ICU, and potentially the patient, and each of them thinks about risk differently, so I want to build alternatives to the Shapley values framed the way each reader already talks about risk and test which form fits which reader.</p></div>
+          <div><h3>Limitations</h3><p>Thirteen clinicians across nineteen sessions, all at one health system. Trust is also harder to measure than usability, since I could hear that the clinicians were hesitant but couldn’t measure whether they’d follow the report when it was right and question it when it was wrong.</p></div>
+          <div><h3>Future work</h3><p>That left me asking which forms of explanation fit how a clinician already thinks, and whether that fit helps clinicians tell when the model is right and when it isn’t, instead of just making them trust it more. The same risk estimate has to make sense in the OR, in the ICU, and potentially to the patient, so I want to build alternatives to the Shapley values framed the way each reader already talks about risk and test which form fits which reader.</p></div>
         </div>
       </section>
 
