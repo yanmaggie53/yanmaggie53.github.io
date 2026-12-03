@@ -127,13 +127,16 @@
       var r = el.getBoundingClientRect(), f = field.getBoundingClientRect();
       return { x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2 };
     }
-    // By day the lines are wires strung between a pole on each side of the field. Each
-    // wire runs from the left pole through its two birds to the right pole, level with
-    // the bird at each end and sagging a little in between, so every bird stands on a
-    // wire. `sag` is 1 while the birds are out and 0 from sunset, when the same lines
-    // between the points are the straight lines of the constellation; settle() eases it
-    // between the two when the mode changes.
+    // By day the lines are wires strung between a pole on each side of the field, and
+    // every bird stands on one. The lines between the points are the wires themselves:
+    // where one arrives at a bird from the left and another leaves it to the right, the
+    // two that most nearly carry on from each other are one wire, and a wire with nothing
+    // to carry on into runs from its last bird to the pole, keeping roughly its own
+    // direction. Every run sags a little. `sag` is 1 while the birds are out and 0 from
+    // sunset, when the lines between the points are the straight lines of the
+    // constellation; settle() eases it between the two when the mode changes.
     var POLE_IN = 9;
+    var SLOPE = 0.12;
     var sag = birdsOut() ? 1 : 0;
     var anim = null;
     function wire(a, b, s) {
@@ -142,6 +145,41 @@
       return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
         ' Q' + ((a.x + b.x) / 2).toFixed(1) + ' ' + ((a.y + b.y) / 2 + dip).toFixed(1) +
         ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    }
+    function dir(from, to) {
+      var dx = to.x - from.x, dy = to.y - from.y, n = Math.sqrt(dx * dx + dy * dy) || 1;
+      return { x: dx / n, y: dy / n };
+    }
+    // Pairs off the wires arriving at a bird with the wires leaving it, the straightest
+    // continuation first. What's left over ends or starts at this bird and needs a run to
+    // a pole.
+    function chain(pt) {
+      var a = pt.arriving.slice(), b = pt.leaving.slice();
+      while (a.length && b.length) {
+        var best = -2, bi = 0, bj = 0;
+        a.forEach(function (l, i) {
+          var u = dir(l.left.c, pt.c);
+          b.forEach(function (m, j) {
+            var v = dir(pt.c, m.right.c);
+            var d = u.x * v.x + u.y * v.y;
+            if (d > best) { best = d; bi = i; bj = j; }
+          });
+        });
+        a.splice(bi, 1);
+        b.splice(bj, 1);
+      }
+      pt.endsHere = a;
+      pt.startsHere = b;
+    }
+    // The run from a bird to a pole for the wires that end (or start) there: it carries
+    // on in their average direction, no steeper than SLOPE, and stays inside the field.
+    function run(pt, segs, poleX, h) {
+      if (!segs.length) return null;
+      var s = 0;
+      segs.forEach(function (l) { s += (l.right.c.y - l.left.c.y) / Math.max(1, l.right.c.x - l.left.c.x); });
+      s = Math.max(-SLOPE, Math.min(SLOPE, s / segs.length));
+      var end = { x: poleX, y: Math.max(24, Math.min(h - 16, pt.c.y + s * (poleX - pt.c.x))) };
+      return { y: end.y, d: poleX < pt.c.x ? wire(end, pt.c, sag) : wire(pt.c, end, sag) };
     }
     function draw() {
       var w = field.clientWidth, h = field.clientHeight;
@@ -156,24 +194,26 @@
         o.el.setAttribute('width', Math.max(0, r.width - 12).toFixed(1));
         o.el.setAttribute('height', Math.max(0, r.height - 6).toFixed(1));
       });
-      points.forEach(function (pt) { pt.c = centre(pt.el); pt.toLeft = false; pt.toRight = false; });
+      points.forEach(function (pt) { pt.c = centre(pt.el); pt.arriving = []; pt.leaving = []; });
       lines.forEach(function (l) {
         l.left = l.a.c.x <= l.b.c.x ? l.a : l.b;
         l.right = l.left === l.a ? l.b : l.a;
-        l.left.toLeft = true;
-        l.right.toRight = true;
+        l.left.leaving.push(l);
+        l.right.arriving.push(l);
         l.el.setAttribute('d', wire(l.a.c, l.b.c, sag));
       });
       var px = [POLE_IN, w - POLE_IN];
       var top = [h, h];
       points.forEach(function (pt) {
-        pt.left.setAttribute('d', pt.toLeft ? wire({ x: px[0], y: pt.c.y }, pt.c, sag) : '');
-        pt.right.setAttribute('d', pt.toRight ? wire(pt.c, { x: px[1], y: pt.c.y }, sag) : '');
-        if (pt.toLeft) top[0] = Math.min(top[0], pt.c.y);
-        if (pt.toRight) top[1] = Math.min(top[1], pt.c.y);
+        chain(pt);
+        var toLeft = run(pt, pt.startsHere, px[0], h), toRight = run(pt, pt.endsHere, px[1], h);
+        pt.left.setAttribute('d', toLeft ? toLeft.d : '');
+        pt.right.setAttribute('d', toRight ? toRight.d : '');
+        if (toLeft) top[0] = Math.min(top[0], toLeft.y);
+        if (toRight) top[1] = Math.min(top[1], toRight.y);
       });
       poles.forEach(function (el, i) {
-        var x = px[i], y = Math.round(top[i] - 26);
+        var x = px[i], y = Math.max(10, Math.round(top[i] - 26));
         el.setAttribute('d', 'M' + x + ' ' + y + ' V' + h + ' M' + (x - 8) + ' ' + (y + 8) + ' H' + (x + 8));
       });
     }
@@ -201,8 +241,8 @@
       lines.forEach(function (l) { l.lit = on && (l.theme === t || l.project === p); l.el.classList.toggle('is-lit', l.lit); });
       // A lit wire lights all the way to the poles.
       points.forEach(function (pt) {
-        pt.left.classList.toggle('is-lit', lines.some(function (l) { return l.lit && l.left === pt; }));
-        pt.right.classList.toggle('is-lit', lines.some(function (l) { return l.lit && l.right === pt; }));
+        pt.left.classList.toggle('is-lit', (pt.startsHere || []).some(function (l) { return l.lit; }));
+        pt.right.classList.toggle('is-lit', (pt.endsHere || []).some(function (l) { return l.lit; }));
       });
     }
     function describe(t) {
