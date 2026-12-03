@@ -799,7 +799,7 @@ p { margin: 0; }
 :root[data-mode="sunset"] .ri__dot, :root[data-mode="night"] .ri__dot { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 :root[data-mode="night"] .ri__lines path:not(.is-lit) { opacity: 0.6; }
 /* By day the stars are birds. home.js builds a bird for every theme and project out of the
-   parts in .ri__parts and stands it on the point's dot, feet on the dot, so the lines meet at
+   parts in .ri__parts and stands it on the point's dot, feet on the dot, so the wires meet at
    its feet and the dot is its perch. --b is the body colour, --w the wing colour, --pb and
    --pw the plumage colours on each. */
 .ri__parts { position: absolute; }
@@ -828,14 +828,22 @@ p { margin: 0; }
 .ri__bird .bird__legs { fill: none; stroke: #3a3a40; stroke-width: 2; stroke-linecap: round; }
 .ri__project a:hover .ri__bird, .ri__project a:focus-visible .ri__bird, .ri__project.is-lit .ri__bird,
 .ri__theme.is-lit .ri__bird { transform: translate(-50%, -3px); }
+/* By day the lines are wires strung between a pole on each side of the field (home.js draws
+   them, .ri__end being a wire's run from a bird out to a pole). A lit wire lights all the way
+   to the poles, and the poles hold steady while something is lit. */
+.ri__lines path.ri__pole { stroke-width: 3; stroke-linecap: round; opacity: 0.6; }
+.ri.is-focus .ri__lines path.ri__pole { opacity: 0.6; }
 /* While the birds are out (sunrise, day, afternoon): the dots stay as perches, the two themes
    named above their point make room for the bird standing on it, and a project's name rises
    to its bird. */
 :root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__star { transform: none; }
 :root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__theme[data-label="above"] { gap: 30px; top: calc(var(--y) + 14px); }
 :root:not([data-mode="sunset"], [data-mode="night"]) .ri.has-birds .ri__name { top: 0; }
-/* From sunset the birds leave and the constellation takes over. */
+/* From sunset the birds leave, the poles and the runs of wire out to them go too, and the
+   constellation takes over. */
 :root[data-mode="sunset"] .ri__bird, :root[data-mode="night"] .ri__bird { opacity: 0; transform: translate(-50%, -12px); pointer-events: none; }
+:root[data-mode="sunset"] .ri__lines path.ri__end, :root[data-mode="night"] .ri__lines path.ri__end,
+:root[data-mode="sunset"] .ri__lines path.ri__pole, :root[data-mode="night"] .ri__lines path.ri__pole { opacity: 0; }
 /* On phones there's no room to scatter them: the themes are a plain row of chips. */
 @media (max-width: 600px) {
   .ri__field { height: auto !important; }

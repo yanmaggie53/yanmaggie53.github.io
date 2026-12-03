@@ -18,11 +18,12 @@
 
   // The five themes sit at --x/--y (in the HTML), each a point with its name above or
   // below it. The projects are smaller points: each lists its themes, and a line joins
-  // it to each of them. By day every point is a bird standing on it, with the lines
-  // as wires meeting at its feet: each theme has its own colour (--bird) and plumage
-  // (data-plumage), a project bird takes its first theme's colour and plumage on the
-  // body and its second theme's on the wing, and a bird in two themes is a cross of
-  // the two. From sunset the birds leave and the points glow as a constellation.
+  // it to each of them. By day every point is a bird standing on it, and the lines are
+  // wires strung between a pole on each side of the field, so each bird has something
+  // to perch on: each theme has its own colour (--bird) and plumage (data-plumage), a
+  // project bird takes its first theme's colour and plumage on the body and its second
+  // theme's on the wing, and a bird in two themes is a cross of the two. From sunset
+  // the birds leave, the poles go with them, and the points glow as a constellation.
   // Pointing at a theme lights up its projects and lines and writes what's inside it
   // under the figure; a click keeps it there, and a click anywhere else lets it go.
   var BIRDS_OUT = { sunrise: true, day: true, afternoon: true };
@@ -36,22 +37,55 @@
     var projects = Array.prototype.slice.call(fig.querySelectorAll('.ri__project'));
     var nightKey = key.innerHTML;
     var dayKey = key.dataset.day;
+    var NS = 'http://www.w3.org/2000/svg';
     var byId = {};
+    var themePoint = {};
+    var points = [];
     var lines = [];
     var selected = null;
 
     function birdsOut() { return !!BIRDS_OUT[mode()]; }
-    themes.forEach(function (t) { byId[t.dataset.theme] = t; });
+    function make(tag, parent, attrs) {
+      var el = document.createElementNS(NS, tag);
+      Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+      parent.appendChild(el);
+      return el;
+    }
+    // The wires run behind the themes' names, so a mask cuts each wire out around a name
+    // the way a line breaks behind a label on a map. draw() keeps the holes in place.
+    var mask = make('mask', make('defs', svg), { id: 'ri-wire-mask', maskUnits: 'userSpaceOnUse' });
+    var sheet = make('rect', mask, { x: -100, y: -100, fill: '#fff' });
+    var holes = themes.map(function (t) {
+      return { chip: t.querySelector('.ri__chip'), el: make('rect', mask, { fill: '#000', rx: 4 }) };
+    });
+    var wires = make('g', svg, { mask: 'url(#ri-wire-mask)' });
+    function path(cls, parent) {
+      var el = document.createElementNS(NS, 'path');
+      if (cls) el.setAttribute('class', cls);
+      (parent || wires).appendChild(el);
+      return el;
+    }
+    // Every point (a theme's dot or a project's star) can carry a wire out to the pole on
+    // either side; draw() uses the ones it needs.
+    function point(el) {
+      var pt = { el: el, left: path('ri__end'), right: path('ri__end') };
+      points.push(pt);
+      return pt;
+    }
+    themes.forEach(function (t) {
+      byId[t.dataset.theme] = t;
+      themePoint[t.dataset.theme] = point(t.querySelector('.ri__dot'));
+    });
     function themesOf(p) {
       return (p.dataset.themes || '').split(/\s+/).map(function (id) { return byId[id]; }).filter(Boolean);
     }
     projects.forEach(function (p) {
+      var pp = point(p.querySelector('.ri__star'));
       themesOf(p).forEach(function (t) {
-        var el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        svg.appendChild(el);
-        lines.push({ el: el, theme: t, project: p });
+        lines.push({ el: path(), theme: t, project: p, a: themePoint[t.dataset.theme], b: pp });
       });
     });
+    var poles = [path('ri__pole', svg), path('ri__pole', svg)];
 
     // A bird, assembled from the parts in .ri__parts. `body` and `wing` are the themes
     // it takes after (the same one for a bird of one theme). Birds on the left half of
@@ -93,14 +127,69 @@
       var r = el.getBoundingClientRect(), f = field.getBoundingClientRect();
       return { x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2 };
     }
-    // Straight lines between the points, day and night. By day the birds stand on the points,
-    // so the lines meet at their feet.
+    // By day the lines are wires strung between a pole on each side of the field. Each
+    // wire runs from the left pole through its two birds to the right pole, level with
+    // the bird at each end and sagging a little in between, so every bird stands on a
+    // wire. `sag` is 1 while the birds are out and 0 from sunset, when the same lines
+    // between the points are the straight lines of the constellation; settle() eases it
+    // between the two when the mode changes.
+    var POLE_IN = 9;
+    var sag = birdsOut() ? 1 : 0;
+    var anim = null;
+    function wire(a, b, s) {
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var dip = Math.min(18, Math.sqrt(dx * dx + dy * dy) * 0.07) * s;
+      return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) +
+        ' Q' + ((a.x + b.x) / 2).toFixed(1) + ' ' + ((a.y + b.y) / 2 + dip).toFixed(1) +
+        ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    }
     function draw() {
-      svg.setAttribute('viewBox', '0 0 ' + field.clientWidth + ' ' + field.clientHeight);
+      var w = field.clientWidth, h = field.clientHeight;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      sheet.setAttribute('width', w + 200);
+      sheet.setAttribute('height', h + 200);
+      var f = field.getBoundingClientRect();
+      holes.forEach(function (o) {
+        var r = o.chip.getBoundingClientRect();
+        o.el.setAttribute('x', (r.left - f.left + 6).toFixed(1));
+        o.el.setAttribute('y', (r.top - f.top + 3).toFixed(1));
+        o.el.setAttribute('width', Math.max(0, r.width - 12).toFixed(1));
+        o.el.setAttribute('height', Math.max(0, r.height - 6).toFixed(1));
+      });
+      points.forEach(function (pt) { pt.c = centre(pt.el); pt.toLeft = false; pt.toRight = false; });
       lines.forEach(function (l) {
-        var a = centre(l.theme.querySelector('.ri__dot'));
-        var b = centre(l.project.querySelector('.ri__star'));
-        l.el.setAttribute('d', 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1));
+        l.left = l.a.c.x <= l.b.c.x ? l.a : l.b;
+        l.right = l.left === l.a ? l.b : l.a;
+        l.left.toLeft = true;
+        l.right.toRight = true;
+        l.el.setAttribute('d', wire(l.a.c, l.b.c, sag));
+      });
+      var px = [POLE_IN, w - POLE_IN];
+      var top = [h, h];
+      points.forEach(function (pt) {
+        pt.left.setAttribute('d', pt.toLeft ? wire({ x: px[0], y: pt.c.y }, pt.c, sag) : '');
+        pt.right.setAttribute('d', pt.toRight ? wire(pt.c, { x: px[1], y: pt.c.y }, sag) : '');
+        if (pt.toLeft) top[0] = Math.min(top[0], pt.c.y);
+        if (pt.toRight) top[1] = Math.min(top[1], pt.c.y);
+      });
+      poles.forEach(function (el, i) {
+        var x = px[i], y = Math.round(top[i] - 26);
+        el.setAttribute('d', 'M' + x + ' ' + y + ' V' + h + ' M' + (x - 8) + ' ' + (y + 8) + ' H' + (x + 8));
+      });
+    }
+    function settle() {
+      var to = birdsOut() ? 1 : 0;
+      if (anim) cancelAnimationFrame(anim);
+      anim = null;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (to === sag || still) { sag = to; draw(); return; }
+      var from = sag, start = performance.now();
+      anim = requestAnimationFrame(function step(now) {
+        var t = Math.min(1, (now - start) / 700);
+        var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        sag = from + (to - from) * e;
+        draw();
+        anim = t < 1 ? requestAnimationFrame(step) : null;
       });
     }
 
@@ -109,7 +198,12 @@
       fig.classList.toggle('is-focus', on);
       themes.forEach(function (x) { x.classList.toggle('is-lit', on && (x === t || (!!p && themesOf(p).indexOf(x) >= 0))); });
       projects.forEach(function (x) { x.classList.toggle('is-lit', on && (x === p || (!!t && themesOf(x).indexOf(t) >= 0))); });
-      lines.forEach(function (l) { l.el.classList.toggle('is-lit', on && (l.theme === t || l.project === p)); });
+      lines.forEach(function (l) { l.lit = on && (l.theme === t || l.project === p); l.el.classList.toggle('is-lit', l.lit); });
+      // A lit wire lights all the way to the poles.
+      points.forEach(function (pt) {
+        pt.left.classList.toggle('is-lit', lines.some(function (l) { return l.lit && l.left === pt; }));
+        pt.right.classList.toggle('is-lit', lines.some(function (l) { return l.lit && l.right === pt; }));
+      });
     }
     function describe(t) {
       if (!t) {
@@ -165,7 +259,7 @@
 
     var timer;
     window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(draw, 100); });
-    document.addEventListener('modechange', function () { draw(); rest(); });
+    document.addEventListener('modechange', function () { settle(); rest(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     draw();
     rest();
