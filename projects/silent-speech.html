@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Murmurations · Maggie Yan</title>
-  <meta name="description" content="My part in the Responsive Environments group’s silent speech wearable at the MIT Media Lab, a UROP from fall 2026 across recording sessions, analysis notebooks, model training experiments, recruitment materials, and fabrication.">
+  <meta name="description" content="My part in the Responsive Environments group’s silent speech wearable at the MIT Media Lab, an ongoing UROP since fall 2026.">
 
   <script src="../assets/js/sky-time.js"></script>
 
@@ -18,8 +18,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="sky sky--short" data-sky aria-hidden="true"><div class="sky__gradient"></div></div>
 
-  <!-- This project is ongoing and its next paper is under review, so this page describes what I
-       worked on and leaves out results, numbers, figures, and the specifics of new methods. -->
+  <!-- This project is ongoing and its next paper is unpublished, so this page says what I work on
+       in one paragraph and leaves out results, numbers, figures, and the specifics of new methods.
+       The hero is Figure 1 of the group's published UIST 2026 poster paper (CC BY). -->
 
   <div class="layout">
     <nav class="topnav" aria-label="Main">
@@ -39,10 +40,7 @@
           <li><a href="#overview">Overview</a></li>
           <li><a href="#question">Research question</a></li>
           <li><a href="#context">Context</a></li>
-          <li><a href="#methods">Methods</a></li>
           <li><a href="#process">Process</a></li>
-          <li><a href="#outcome">Outcome</a></li>
-          <li><a href="#reflection">Limitations and future work</a></li>
         </ol>
       </nav>
       <div data-daybar></div>
@@ -57,24 +55,29 @@
           <span class="label">Responsive Environments</span>
         </div>
         <h1 class="cs-title cs-title--long">Murmurations: A Wearable <em>Silent Speech</em> Interface</h1>
-        <p class="cs-summary">Murmurations is a wearable from the Responsive Environments group that reads speech from piezoelectric sensors on the face and neck, so that a sentence can be mouthed without being voiced and still be recognized. The group ran a pilot study and published it as a poster at UIST 2026, and this fall I joined as a UROP while the study expanded, working across recording, analysis, model training, recruitment, and fabrication.</p>
+        <p class="cs-summary">Murmurations is a wearable from the Responsive Environments group that reads speech from piezoelectric sensors on the chin, so that a sentence can be mouthed without being voiced and still be recognized. The group ran a pilot study and published it as a poster at UIST 2026, and this fall I joined as a UROP while the study expanded. The project is ongoing and I’m staying on it into the new year.</p>
       </header>
 
+      <figure class="figure" style="margin-top:40px">
+        <div class="media cs-hero" style="aspect-ratio:3131/979;background:#fff">
+          <img src="../assets/img/projects/murmurations-hero.jpg" alt="Figure 1 of the Murmurations paper: a 3D-printed head wearing the white chin device, three channels of piezoelectric signal, a mel spectrogram and aligned phonemes for the sentence “a good attitude is unbeatable”, and the model that turns the signals into phonemes" style="object-fit:contain">
+        </div>
+        <figcaption>Figure 1 of the group’s UIST 2026 poster paper. Through three piezoelectric sensors, Murmurations converts facial micromovements into written text. López-Rodríguez et al., CC BY.</figcaption>
+      </figure>
+
       <dl class="glance">
-        <div><dt class="label">My role</dt><dd>UROP researcher. My own recording sessions, the word and phoneme analysis notebooks, model training experiments, recruitment materials, and help with fabrication.</dd></div>
-        <div><dt class="label">Timeline</dt><dd>September 2026–present</dd></div>
+        <div><dt class="label">My role</dt><dd>UROP researcher, on the data collection and the analysis.</dd></div>
+        <div><dt class="label">Timeline</dt><dd>September 2026–present, ongoing</dd></div>
         <div><dt class="label">Lab</dt><dd>Responsive Environments group, MIT Media Lab, through MIT’s Undergraduate Research Opportunities Program (UROP)</dd></div>
-        <div><dt class="label">Team</dt><dd>Led by Sam Chin, with Joseph Paradiso as PI and two other Wellesley UROP students</dd></div>
-        <div class="wide"><dt class="label">Methods</dt><dd>In-lab recording sessions, signal analysis, classifier and model training experiments checked on held-out recordings, usability feedback on the recording software, study recruitment, and silicone casting</dd></div>
-        <div><dt class="label">Tools</dt><dd>Python and Jupyter notebooks, Git, the group’s recording software and wearable, and silicone molds</dd></div>
-        <div class="wide"><dt class="label">Sensing</dt><dd>Piezoelectric sensors on the face and neck, which pick up the movements of articulation rather than sound, whether or not the speech is voiced</dd></div>
+        <div><dt class="label">Team</dt><dd>Led by Sam Chin, with Joseph Paradiso as PI, and Nika Ananieva and Manaha Ueda, fellow UROP students from Wellesley</dd></div>
+        <div class="wide"><dt class="label">Methods</dt><dd>Recording sessions with the wearable, signal analysis and model training experiments, study recruitment, and fabrication</dd></div>
       </dl>
 
       <section class="cs-section" id="question">
         <span class="label">01</span>
         <h2>Research question</h2>
         <blockquote class="question">
-          Can a wearable with piezoelectric sensors on the face and neck recognize speech that is articulated but not voiced, and what does it take to collect enough good recordings, from enough people, to train it well?
+          Can a wearable with piezoelectric sensors on the chin recognize speech that is articulated but not voiced, and what does it take to collect enough good recordings, from enough people, to train it well?
           <cite>The project’s aim, as I described it in my UROP proposal.</cite>
         </blockquote>
       </section>
@@ -83,91 +86,30 @@
         <span class="label">02</span>
         <h2>Context</h2>
         <div class="prose">
-          <p>Silent speech is speech that is articulated but not vocalized, so the mouth, jaw, and throat move the way they do when speaking, but no sound comes out. The group’s wearable reads those movements with piezoelectric sensors placed on the face and neck, and a model trained with connectionist temporal classification (CTC), which learns the sequence of sounds in a recording without being told when each one happens, turns them back into the sounds of the words.</p>
+          <p>Silent speech is speech that is articulated but not vocalized, so the mouth, jaw, and throat move the way they do when speaking, but no sound comes out. The group’s wearable reads those movements with piezoelectric sensors in a silicone piece fitted to the chin, and a model trained with connectionist temporal classification (CTC), which learns the sequence of sounds in a recording without being told when each one happens, turns them back into the sounds of the words.</p>
           <p>I think the appeal is that you could talk to a device, or to a person, without anyone around you hearing, and the same approach could perhaps serve people who can’t voice speech at all, though that is a direction rather than something we’ve tested.</p>
-          <p>The group had already run a pilot study with the wearable and written it up for UIST 2026 before I joined. The problem was that a pilot is small, so the next step was a bigger study with new hardware, more sentences, and more people, which is the work I’ve been part of this fall.</p>
+          <p>The group had already run a pilot study with the wearable and published it as a poster at UIST 2026 before I joined. The problem was that a pilot is small, so the next step was a bigger study with new hardware, more sentences, and more people, which is the work I’ve been part of since September.</p>
         </div>
-      </section>
-
-      <section class="cs-section" id="methods">
-        <span class="label">03</span>
-        <h2>Methods</h2>
-        <div class="prose">
-          <p>My work was split across the two halves of the study, collecting the data and making sense of it, with some fabrication and study logistics in between. Each week we met as a team to go over what everyone had done, which is where most of the decisions below got made.</p>
+        <div class="paper-cite" style="margin-top:28px">
+          <span class="label">Poster · UIST 2026 Adjunct Proceedings</span>
+          <p class="paper-cite__title">Murmurations: A Wearable Piezoelectric Silent Speech Interface</p>
+          <p class="paper-cite__authors">Alejandro López-Rodríguez, Sam Chin, Nicolas Stas, Rubén Rodríguez-Álvarez, Joseph A. Paradiso, David Atienza</p>
+          <p class="paper-cite__venue">In <i>Adjunct Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology</i> (UIST Adjunct ’26), Detroit, MI. The group’s pilot study, published before I joined.</p>
+          <ul class="paper-cite__links">
+            <li><a href="https://dl.acm.org/doi/10.1145/3830397.3841863" target="_blank" rel="noopener">Read the paper on the ACM Digital Library</a></li>
+          </ul>
         </div>
-        <table class="methods" style="margin-top:24px">
-          <thead><tr><th scope="col">What I worked on</th><th scope="col">What it was for</th></tr></thead>
-          <tbody>
-            <tr><td>Recording sessions with the wearable</td><td>Training data from my own speech, and notes on what made the recording software hard to use.</td></tr>
-            <tr><td>Word and phoneme identification notebooks</td><td>First attempts at telling words and sounds apart in the sensor data, cleaned up with a README for each so teammates could use them.</td></tr>
-            <tr><td>Model training experiments</td><td>Training the recognizer on the team’s recordings, checking it on recordings it hadn’t seen, and trying ideas for training it better.</td></tr>
-            <tr><td>A test harness for the experiments</td><td>One place to define, run, and compare the tests we had run, wanted to run, or should run.</td></tr>
-            <tr><td>Recruitment materials and study logistics</td><td>A flyer and poster for the study, and a review of the sign-up form and demographic questions before they went out.</td></tr>
-            <tr><td>Fabrication</td><td>Sanding silicone molds and casting parts for the mask, and brainstorming how it should be powered and attached.</td></tr>
-          </tbody>
-        </table>
       </section>
 
       <section class="cs-section" id="process">
-        <span class="label">04</span>
+        <span class="label">03</span>
         <h2>Process</h2>
-        <ol class="process">
-          <li>
-            <h3>Getting set up</h3>
-            <span class="when">Late September 2026</span>
-            <p>I started by learning the group’s recording and analysis pipeline, from the sensors to the model, and by recording on myself with the pilot hardware so I had data of my own to work with.</p>
-          </li>
-          <li>
-            <h3>Telling words and sounds apart</h3>
-            <span class="when">October 2026</span>
-            <p>I worked on identifying words, and then individual sounds, from the sensor data, starting with simple methods before trying neural ones, and comparing them on recordings the model hadn’t trained on. I then cleaned the notebooks up, moved the summaries to the top, hid the graphs, and wrote a README for each so the rest of the team could pick them up.</p>
-          </li>
-          <li>
-            <h3>Making the masks</h3>
-            <span class="when">Mid October 2026</span>
-            <p>When the new boards arrived, I helped with fabrication, sanding the silicone molds and starting the silicone casting for the new masks.</p>
-          </li>
-          <li>
-            <h3>Presenting at 40 + 40</h3>
-            <span class="when">October 22, 2026</span>
-            <p>I presented the project on behalf of the group at the Media Lab’s <a href="https://www.media.mit.edu/posts/40_plus_40/#agenda">40 + 40</a> open house.</p>
-          </li>
-          <li>
-            <h3>Getting the study ready</h3>
-            <span class="when">Late October–November 2026</span>
-            <p>Once MIT’s IRB approved the amendment that added the UROP team to the protocol, I made the recruitment flyer and poster, reviewed the intake form and demographic questions, and found out that a flyer needs its own approval before it can go up.</p>
-          </li>
-          <li>
-            <h3>Recording and training</h3>
-            <span class="when">November 2026</span>
-            <p>I recorded my set of sentences over several sessions, which doubled as usability testing of the recording software, since I kept notes on where its pacing and feedback got in the way and brought them to the team. Clicking through sentences on a keypad got repetitive, so I wired a handheld game controller into the recording script instead, which felt more ergonomic to me. In parallel I trained the model on the team’s recordings, ran experiments on why it wasn’t learning what we wanted it to and on ways to fix that, and built a test harness so the experiments stayed organized and repeatable.</p>
-          </li>
-          <li>
-            <h3>Wrapping up the term</h3>
-            <span class="when">December 2026</span>
-            <p>The priority now is finishing the recordings so that Sam can train on the full set, and the analysis and the paper continue after the UROP ends.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="cs-section" id="outcome">
-        <span class="label">05</span>
-        <h2>Outcome</h2>
         <div class="prose">
-          <p>The pilot study, run and written up by the group before I joined, is published as <a href="https://dl.acm.org/doi/10.1145/3830397.3841863">Murmurations: A Wearable Piezoelectric Silent Speech Interface</a> in the adjunct proceedings of UIST 2026.</p>
-          <p>This term’s work goes toward a fuller paper the group plans to submit in 2027. Those results aren’t public yet, so this page stays at the level of what I worked on and leaves out what we found.</p>
-          <p>What I have in hand from the term is my recordings, the analysis notebooks and test harness that others on the team can run, the recruitment materials, and the molds and cast parts I helped make.</p>
+          <p>My work has run across both halves of the study. On the data side I’ve recorded my own sessions with the wearable, which doubled as usability testing of the recording software, and once the IRB amendment that added us to the protocol came through I made the recruitment materials and reviewed the study forms. On the analysis side I’ve built notebooks for picking words and sounds out of the sensor data, run training experiments on the team’s recordings, and put together a test harness to keep those experiments organized, and in between I’ve helped with the fabrication of the masks. The analysis and the paper continue past the end of the term, and so do I.</p>
         </div>
       </section>
 
-      <section class="cs-section" id="reflection">
-        <span class="label">06</span>
-        <h2>Limitations and future work</h2>
-        <div class="reflect">
-          <div><h3>Limitations</h3><p>This is one term of a project that started before me and continues after, and my view of it is a UROP’s, so the decisions about the hardware, the protocol, and the model were the group’s and I contributed to them rather than made them. Most of the recordings this term were of ourselves, which is the right place to start but not the same as recording strangers.</p></div>
-          <div><h3>Future work</h3><p>That left me asking how a sensing wearable should ask for data from the people wearing it, because the hardest part of the term was often the recording itself, which is a usability problem as much as a signal one. I’d like to study the recording session as an interface, what pacing, feedback, and feel keep a participant consistent for an hour, and whether that changes what the model can learn.</p></div>
-        </div>
-      </section>
+      <p class="coming-soon">more things coming soon…</p>
 
       <a class="next-project" href="knapp-accessibility.html">
         <span class="label">Next project</span>

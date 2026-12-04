@@ -1617,6 +1617,22 @@ div.tile { cursor: default; }
 .next-project b { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
 .next-project:hover b { color: var(--accent); }
 
+/* An ongoing project ends with a note instead of an outcome (projects/silent-speech.html). */
+.coming-soon {
+  margin: 80px 0 0;
+  padding: 44px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
 /* Project page extras: game modes, drawings, sketches, print sheets, card grid */
 .modes {
   list-style: none;
