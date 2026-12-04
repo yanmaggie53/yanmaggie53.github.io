@@ -84,34 +84,28 @@
           <div class="media media--art"><img src="assets/img/after-hours/figure-drawing-1-thumb.jpg" data-full="assets/img/after-hours/figure-drawing-1.jpg" width="800" height="1126" alt="Crystal, a figure drawing in light tones on black paper: a young woman with long hair sits with one knee raised, wearing a slip dress, her head bowed and one hand at her chest." decoding="async"></div>
           <span class="piece__caption"><b>Crystal</b><span>figure drawing · 2022</span></span>
         </button>
-        <button type="button" class="piece" style="--r:2.6deg;--ratio:4/5" data-kind="fabrication" data-title="Chainmail top" data-meta="Made by hand · MIT Gala 2025" data-desc="The chainmail top I made to wear to the MIT Gala in 2025. Add a sentence on what it's made of and what you were going for.">
-          <div class="media"><div class="media__placeholder"><b>Chainmail top</b><span>photo</span></div></div>
+        <button type="button" class="piece" style="--r:2.6deg" data-kind="fabrication" data-title="Chainmail top" data-meta="Made by hand · MIT Gala 2025" data-desc="The chainmail top I made to wear to the MIT Gala in 2025. Add a sentence on what it's made of and what you were going for.">
+          <div class="media media--art"><img src="assets/img/after-hours/chainmail-top-thumb.jpg" data-full="assets/img/after-hours/chainmail-top.jpg" width="800" height="1089" alt="The chainmail top on a green dress form: a halter of small 3D-printed links, dark gray with a metallic finish, tied behind the neck." decoding="async"></div>
           <span class="piece__caption"><b>Chainmail top</b><span>made by hand · 2025</span></span>
           <span class="piece__flag">process</span>
           <template class="piece__story">
             <h3>How I made it</h3>
             <p><span class="todo">A few sentences on the whole process: where the idea came from, the materials and tools, and roughly how long it took.</span></p>
-            <!-- One <li> per step. Swap each placeholder for <img src="assets/img/after-hours/..." alt="...">.
-                 --ratio sets the photo's shape; add class="wide" to a step to make it span the full width. -->
+            <!-- One <li> per step, each with <img src="assets/img/after-hours/..." alt="...">.
+                 --ratio is the photo's own width/height, so nothing is cropped. The last step
+                 has class="wide" so it spans the full width, and is capped at 520px so a
+                 portrait photo doesn't tower; more process steps go above it. -->
             <ol class="story-steps">
               <li>
-                <div class="media" style="--ratio:4/3"><div class="media__placeholder"><b>The plan</b><span>photo</span></div></div>
-                <p><b>The plan.</b> <span class="todo">Sketches, measurements, or the pattern you followed.</span></p>
-              </li>
-              <li>
-                <div class="media" style="--ratio:4/3"><div class="media__placeholder"><b>First swatch</b><span>photo</span></div></div>
+                <div class="media" style="--ratio:3021/3471"><img src="assets/img/after-hours/chainmail-print-bed.jpg" alt="A square swatch of chainmail, freshly printed in silver, still on the bed of a Prusa i3 MK3 printer." decoding="async"></div>
                 <p><b>First swatch.</b> <span class="todo">The first test piece, and what you learned from it.</span></p>
               </li>
               <li>
-                <div class="media" style="--ratio:4/3"><div class="media__placeholder"><b>Building it up</b><span>photo</span></div></div>
+                <div class="media" style="--ratio:3/4"><img src="assets/img/after-hours/chainmail-sheet.jpg" alt="A close-up of the printed chainmail held in my hand, the links black and dense, draping like fabric." decoding="async"></div>
                 <p><b>Building it up.</b> <span class="todo">A progress shot partway through.</span></p>
               </li>
-              <li>
-                <div class="media" style="--ratio:4/3"><div class="media__placeholder"><b>Fitting</b><span>photo</span></div></div>
-                <p><b>Fitting and finishing.</b> <span class="todo">Closures, straps, and anything you adjusted once you tried it on.</span></p>
-              </li>
-              <li class="wide">
-                <div class="media" style="--ratio:16/9"><div class="media__placeholder"><b>The night of</b><span>photo</span></div></div>
+              <li class="wide" style="width:100%;max-width:520px;justify-self:center">
+                <div class="media" style="--ratio:2/3"><img src="assets/img/after-hours/chainmail-gala.jpg" alt="Me walking down the runway at the MIT Gala in the chainmail top and jeans, under teal light." decoding="async"></div>
                 <p><b>The night of.</b> <span class="todo">Wearing it at the MIT Gala.</span></p>
               </li>
             </ol>
