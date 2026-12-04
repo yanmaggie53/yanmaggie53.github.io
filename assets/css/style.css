@@ -1898,6 +1898,12 @@ dialog.lightbox.is-story { width: min(1080px, calc(100vw - 32px)); }
   font-variant-numeric: tabular-nums;
 }
 .story-steps p b { color: var(--ink); font-weight: 500; }
+/* A story that ends on a tall photo (the chainmail top): the process steps stack
+   in the left column, all at one shape, and the last step stands beside them at
+   up to 520px wide, so the whole story fits in one block. More process steps
+   simply continue down the left column. */
+.story-steps--beside { grid-template-columns: minmax(0, 1fr) min(520px, 52%); }
+.story-steps--beside li.wide { grid-column: 2; grid-row: 1 / span 2; }
 .lightbox__close {
   position: absolute;
   top: 12px;
@@ -1955,6 +1961,7 @@ dialog.lightbox.is-story { width: min(1080px, calc(100vw - 32px)); }
 
 @media (max-width: 600px) {
   .story-steps { grid-template-columns: 1fr; }
+  .story-steps--beside li.wide { grid-column: auto; grid-row: auto; }
   .lightbox__story { padding: 28px 20px 32px; }
 }
 
