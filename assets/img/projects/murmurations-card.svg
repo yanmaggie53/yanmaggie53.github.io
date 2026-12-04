@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t">
+  <title id="t">Murmurations: a stylised trace of a silent sentence, drawn as a gently rising and falling line of small marks</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2433"/>
+      <stop offset="1" stop-color="#3a3f6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <g fill="none" stroke="#f4efe4" stroke-linecap="round" opacity="0.9">
+    <path d="M48 230 C 90 226, 110 214, 140 212 S 190 232, 220 226 S 262 196, 300 200 S 352 236, 390 230 S 432 198, 470 204 S 530 238, 592 222" stroke-width="2.2"/>
+    <path d="M48 262 C 100 258, 120 250, 150 248 S 196 266, 230 262 S 268 240, 300 242 S 356 272, 392 268 S 430 246, 470 250 S 536 274, 592 262" stroke-width="1.4" opacity="0.5"/>
+  </g>
+  <g fill="#f4efe4">
+    <circle cx="140" cy="212" r="4"/><circle cx="220" cy="226" r="4"/><circle cx="300" cy="200" r="4"/>
+    <circle cx="390" cy="230" r="4"/><circle cx="470" cy="204" r="4"/>
+  </g>
+  <g font-family="Cabinet Grotesk, Satoshi, system-ui, sans-serif" fill="#f4efe4">
+    <text x="48" y="112" font-size="44" font-weight="700" letter-spacing="-0.5">Murmurations</text>
+    <text x="48" y="146" font-size="17" opacity="0.75">a wearable silent speech interface</text>
+    <text x="48" y="340" font-size="13" opacity="0.6" letter-spacing="1.2">RESPONSIVE ENVIRONMENTS · MIT MEDIA LAB</text>
+  </g>
+</svg>
