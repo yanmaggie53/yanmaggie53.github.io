@@ -22,9 +22,6 @@
   var KEY_MODE = 'maggie:mode';
   var KEY_MINUTE = 'maggie:minute';
 
-  // Maggie's own sky, for the "in Wellesley it's…" line.
-  var HOME = { name: 'Wellesley', lat: 42.2965, lng: -71.2924, tz: 'America/New_York' };
-
   // Rough coordinates for common time zones. We never ask for the visitor's
   // location; their time zone is close enough to get sunset within a few minutes.
   var ZONES = {
@@ -173,6 +170,17 @@
     return date.toLocaleTimeString('en-US', opts).toLowerCase().replace(/\s/g, ' ');
   }
 
+  // The visitor's time zone as a short name ("PST", "EST", or "GMT+9" outside the US).
+  function zoneName(date) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(date);
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'timeZoneName') return parts[i].value;
+      }
+    } catch (err) { /* old browser */ }
+    return '';
+  }
+
   function modeAt(date, place) {
     var alt = sunAltitude(date, place.lat, place.lng);
     if (alt >= GOLDEN_HOUR) return localHour(date, place.tz) >= AFTERNOON_STARTS ? 'afternoon' : 'day';
@@ -237,7 +245,6 @@
 
   var SkyTime = {
     MODES: MODES,
-    HOME: HOME,
     place: place,
     now: now,
     sunAltitude: sunAltitude,
@@ -248,6 +255,7 @@
     minuteFor: minuteFor,
     localHour: localHour,
     formatTime: formatTime,
+    zoneName: zoneName,
 
     // The mode the visitor picked by hand (or null when following the sun).
     override: function () {

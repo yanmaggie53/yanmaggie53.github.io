@@ -1,7 +1,7 @@
 /* site.js — shared by every page.
    - the sky (sun, moon, stars, clouds) drawn for the visitor's real time
    - the day bar: drag through the day to change the mode
-   - Maggie's own clock in Wellesley
+   - the clock line under the day bar, in the visitor's own time
    - table-of-contents highlighting on case studies */
 (function () {
   'use strict';
@@ -9,7 +9,8 @@
   var S = window.SkyTime;
   if (!S) return;
 
-  // What the sidebar says Maggie is probably doing, based on the sky in Wellesley.
+  // What the sidebar says Maggie is probably doing, based on the visitor's own
+  // sky (never hers), so the line doesn't give away where she is.
   var HOME_STATUS = {
     sunrise: 'so I’m probably just waking up.',
     day: 'so I’m probably in class or at my desk.',
@@ -306,15 +307,15 @@
     });
   }
 
-  /* ---------- Maggie's clock ---------- */
+  /* ---------- the clock line ---------- */
 
+  // "It's 12:52 pm PST, so I'm probably…" in the visitor's time and time zone.
   function updateHomeClock() {
     var el = document.querySelector('[data-home-clock]');
     if (!el) return;
-    var now = new Date();
-    var home = S.HOME;
-    var homeMode = S.modeAt(now, home);
-    el.innerHTML = 'In ' + home.name + ' it’s <b>' + S.formatTime(now, home.tz) + '</b>, ' + HOME_STATUS[homeMode];
+    var now = S.now();
+    var zone = S.zoneName(now);
+    el.innerHTML = 'It’s <b>' + S.formatTime(now) + (zone ? ' ' + zone : '') + '</b>, ' + HOME_STATUS[S.modeAt(now, place)];
   }
 
   /* ---------- favicon ---------- */
